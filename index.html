@@ -136,8 +136,8 @@ section>label:not(.c)+label:not(.c),section>.c+label:not(.c){margin-top:12px}
     <label class="c"><input type="checkbox" id="pot"><span>Розміри степеня двійки<small>Зображення розтягується, наприклад до 2048×512. UV має займати всю текстуру.</small></span></label>
     <label class="c"><input type="checkbox" id="alpha" checked><span>Прозорі кути</span></label>
     <label class="c"><input type="checkbox" id="holes"><span>Отвори під кріплення</span></label>
-    <label>Рельєф normal map<input type="range" id="str" min="1" max="10" value="5"></label>
-    <label class="c"><input type="checkbox" id="dx"><span>Normal у форматі DirectX<small>Інвертує зелений канал. Без позначки формат OpenGL.</small></span></label>
+    <label>Висота рельєфу <output id="depO" for="dep"></output><input type="range" id="dep" min="0.5" max="4.5" step="0.1" value="1.5"><small>1,5 мм, як на справжніх знаках. Більше значення робить рельєф помітнішим у грі.</small></label>
+    <label>Напрям normal map<select id="nf"><option value="ac">Assetto Corsa, як у стокових номерах</option><option value="gl">OpenGL</option><option value="dx">DirectX</option></select></label>
     <label class="c"><input type="checkbox" id="agree"><span>Використаю текстуру лише для 3D, ігор або масштабних моделей, а не як номер на справжньому авто</span></label>
     <div class="acts"><button class="go" id="zip">Завантажити все (ZIP)</button><button id="png">Лише відкриту карту</button></div>
     <p id="msg" role="status"></p>
@@ -209,9 +209,11 @@ const EN={"Контакти":"Contacts","Формат файлів":"File format
 "Зображення розтягується, наприклад до 2048×512. UV має займати всю текстуру.":"The image is stretched, for example to 2048×512. The UV must cover the whole texture.",
 "Прозорі кути":"Transparent corners",
 "Отвори під кріплення":"Mounting holes",
-"Рельєф normal map":"Normal map strength",
-"Normal у форматі DirectX":"DirectX normal map",
-"Інвертує зелений канал. Без позначки формат OpenGL.":"Inverts the green channel. Unticked means OpenGL.",
+"Висота рельєфу":"Relief height",
+"мм":"mm",
+"1,5 мм, як на справжніх знаках. Більше значення робить рельєф помітнішим у грі.":"1.5 mm, as on real plates. A higher value makes the relief easier to see in the game.",
+"Напрям normal map":"Normal map direction",
+"Assetto Corsa, як у стокових номерах":"Assetto Corsa, same as stock plates",
 "Використаю текстуру лише для 3D, ігор або масштабних моделей, а не як номер на справжньому авто":"I will use the texture only for 3D, games or scale models, not as a plate on a real vehicle",
 "Завантажити все (ZIP)":"Download all (ZIP)",
 "Лише відкриту карту":"Only the open map",
@@ -383,8 +385,8 @@ function free(t,fe,im,cx=278,mw=434){ // пропорційний набір, п
 /* ---------- введення ---------- */
 const GROUPS=[['Сучасні, з 2015','std square ev sqev taxi etaxi mstd mev pstd pev'],['Іменні','own oldown'],['Старі, 2004–2015','old oldsq oldsqb'],['Транзитні','temp deal mtemp mdeal ptemp pdeal'],['Дипломатичні','dip dipo dipsq'],['Державні служби','pol dept mil polsq deptsq mmil'],['З євросмугою','euro eurosq euroown']].map(([n,k])=>[n,k.split(' ')]);
 const groupsOf=v=>GROUPS.map(([n,k])=>[n,k.filter(x=>T[x].veh===v)]).filter(g=>g[1].length);
-const FI=['veh','type','region','code','dealer','dk','country','num','series','serSel','mil','text','svc','sym','font','scale','fmt','copies','hmap','pot','alpha','holes','str','dx'];
-const DEF={veh:'car',type:'std',region:'0',code:'AA',dealer:'1',dk:'CD',country:'014',num:'1234',series:'AB',serSel:'AD',mil:'A9',text:'КОЗАК',svc:'E',sym:'coat',font:'ua',scale:'2',fmt:'dds',copies:false,hmap:false,pot:false,alpha:true,holes:false,str:'5',dx:false};
+const FI=['veh','type','region','code','dealer','dk','country','num','series','serSel','mil','text','svc','sym','font','scale','fmt','copies','hmap','pot','alpha','holes','dep','nf'];
+const DEF={veh:'car',type:'std',region:'0',code:'AA',dealer:'1',dk:'CD',country:'014',num:'1234',series:'AB',serSel:'AD',mil:'A9',text:'КОЗАК',svc:'E',sym:'coat',font:'ua',scale:'2',fmt:'dds',copies:false,hmap:false,pot:false,alpha:true,holes:false,dep:'1.5',nf:'ac'};
 const opts=(el,arr,keep)=>{el.innerHTML=arr.map(([v,t])=>`<option value="${v}">${tr(t)}</option>`).join('');if(arr.some(a=>a[0]===keep))el.value=keep};
 opts($('dealer'),[...'0123456789'].map(d=>[d,'T'+d]),'1');
 const val=i=>$(i).type==='checkbox'?$(i).checked:$(i).value;
@@ -529,6 +531,21 @@ function blur(src,w,h,rx,ry){ // тричі box blur ≈ гаус
   return a;
 }
 const alphaOf=(c,w,h)=>{const p=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data,o=new Float32Array(w*h);for(let i=0;i<o.length;i++)o[i]=p[i*4+3]/255;return o};
+function edt(f,w,h,ax,ay){ // квадрат відстані до найближчої фарби, мм² (Felzenszwalb)
+  const n=Math.max(w,h),v=new Int32Array(n),z=new Float64Array(n+1),g=new Float64Array(n);
+  const line=(o,st,m,a)=>{const a2=a*a;let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;for(let q=0;q<m;q++)g[q]=f[o+q*st];
+    for(let q=1;q<m;q++){let s;do{const r=v[k];s=(g[q]-g[r]+a2*(q*q-r*r))/(2*a2*(q-r))}while(s<=z[k]&&--k>-1);v[++k]=q;z[k]=s;z[k+1]=1e20}
+    k=0;for(let q=0;q<m;q++){while(z[k+1]<q)k++;const r=q-v[k];f[o+q*st]=a2*r*r+g[v[k]]}};
+  for(let x=0;x<w;x++)line(x,w,h,ay);for(let y=0;y<h;y++)line(y*w,1,w,ax);return f}
+/* Профіль штампування за фото справжніх знаків: фарба вкриває пласку верхівку й заокруглене плече,
+   а стінка йде назовні вже по тлу. Від −WI мм (усередині фарби) до +WO мм (по тлу) */
+const WI=.4,WO=1.5,BASE=.4; // BASE: лист 1 мм проти рельєфу 1,5 мм
+function relief(m,w,h,sx,sy){
+  const a=new Float64Array(w*h),b=new Float64Array(w*h),px=2/(sx+sy),o=new Float32Array(w*h);
+  for(let i=0;i<m.length;i++){const v=m[i];a[i]=v>=.99?0:v<=.01?1e9:(Math.max(0,.5-v)*px)**2;b[i]=v<=.01?0:v>=.99?1e9:(Math.max(0,v-.5)*px)**2}
+  edt(a,w,h,1/sx,1/sy);edt(b,w,h,1/sx,1/sy);
+  for(let i=0;i<o.length;i++){const t=Math.min(1,Math.max(0,(WO-Math.sqrt(a[i])+Math.sqrt(b[i]))/(WI+WO)));o[i]=BASE+(1-BASE)*t*t*(3-2*t)}
+  return o}
 const sig=r=>Math.sqrt(((2*r+1)**2-1)/4);
 
 function render({t,d},o){
@@ -567,14 +584,14 @@ function render({t,d},o){
   fx.putImageData(im,0,0);c.drawImage(fc,0,0);
   // висота: символи й рамка витиснуті назовні
   const f=mk(w,h),g=f.getContext('2d',{willReadFrequently:true});g.scale(sx,sy);frame(g);
-  const fr=alphaOf(f,w,h);for(let i=0;i<fr.length;i++)fr[i]=.3+.7*Math.max(fr[i],mask[i]);
+  let fr=alphaOf(f,w,h);for(let i=0;i<fr.length;i++)fr[i]=Math.max(fr[i],mask[i]);fr=relief(fr,w,h,sx,sy);
   let hole=null;
   if(o.holes){const z=mk(w,h),zc=z.getContext('2d',{willReadFrequently:true});zc.scale(sx,sy);const hy=mh/2,hr=3;
     for(const X of[mw>400?20:mw>200?25:14,mw-(mw>400?20:mw>200?25:14)]){zc.beginPath();zc.arc(X,hy,hr,0,7);zc.fill()}
     hole=z;const a=alphaOf(z,w,h);for(let i=0;i<fr.length;i++)fr[i]*=1-a[i];
     c.globalCompositeOperation='destination-out';c.drawImage(z,0,0);c.globalCompositeOperation='source-over';
     if(!o.alpha){c.globalCompositeOperation='destination-over';c.fillStyle='#050505';c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over'}}
-  const H=blur(fr,w,h,Math.max(1,Math.round(.45*sx)),Math.max(1,Math.round(.45*sy)));
+  const H=blur(fr,w,h,Math.round(.12*sx),Math.round(.12*sy));
   return{w,h,D,H,sx,sy};
 }
 /* Малий герб України: щит і тризуб без спрощень, контур 165 × 230.5 */
@@ -607,25 +624,25 @@ function trident(c,x,y,h){ // центр x, y і висота щита в мм
   c.save();c.translate(x,y-h/2);c.scale(h/230.5,h/230.5);c.fillStyle=c.strokeStyle='#ffd500';
   c.lineWidth=5;c.stroke(SHIELD);c.fill(TR_MID);c.fill(TR_SIDE);c.scale(-1,1);c.fill(TR_SIDE);c.restore();
 }
-function normals(r,str,fn){const{w,h,H}=r,kx=str*.32*r.sx,ky=str*.32*r.sy;
+function normals(r,dep,fn){const{w,h,H}=r,kx=dep/(1-BASE)*r.sx/2,ky=dep/(1-BASE)*r.sy/2; // справжній нахил: мм висоти на мм ширини
   for(let y=0;y<h;y++){const u=Math.max(y-1,0)*w,v=Math.min(y+1,h-1)*w;for(let x=0;x<w;x++){
     const nx=(H[y*w+Math.max(x-1,0)]-H[y*w+Math.min(x+1,w-1)])*kx,ny=(H[v+x]-H[u+x])*ky,l=1/Math.hypot(nx,ny,1);fn(y*w+x,nx*l,ny*l,l)}}}
 function map(r,kind,o){
   if(kind==='diffuse')return r.D;
   const c=mk(r.w,r.h),x=c.getContext('2d');
   if(kind==='lit'){x.drawImage(r.D,0,0);const im=x.getImageData(0,0,r.w,r.h),p=im.data;
-    normals(r,o.str*.7,(i,a,b,z)=>{const k=(a*-.45+b*.6+z*.66)/.66,l=Math.min(1.5,.45+.55*k),s=Math.max(0,k-1)*34;for(let j=i*4,e=j+3;j<e;j++)p[j]=p[j]*l+s});x.putImageData(im,0,0);return c}
+    normals(r,o.dep,(i,a,b,z)=>{const k=(a*-.45+b*.6+z*.66)/.66,l=Math.min(1.5,.45+.55*k),s=Math.max(0,k-1)*34;for(let j=i*4,e=j+3;j<e;j++)p[j]=p[j]*l+s});x.putImageData(im,0,0);return c}
   const im=x.createImageData(r.w,r.h),p=im.data;
   if(kind==='height')r.H.forEach((v,i)=>{p[i*4]=p[i*4+1]=p[i*4+2]=v*255;p[i*4+3]=255});
-  else normals(r,o.str,(i,a,b,z)=>{const j=i*4;p[j]=127.5+a*127.5;p[j+1]=127.5+(o.dx?-b:b)*127.5;p[j+2]=127.5+z*127.5;p[j+3]=255});
+  else normals(r,o.dep,(i,a,b,z)=>{const j=i*4;p[j]=127.5+(o.nf==='ac'?-a:a)*127.5;p[j+1]=127.5+(o.nf==='dx'?-b:b)*127.5;p[j+2]=127.5+z*127.5;p[j+3]=255});
   x.putImageData(im,0,0);return c;
 }
 
 /* ---------- сторінка ---------- */
 let view='lit',cur=null,raf=0;
-const optsNow=()=>({font:val('font'),scale:+val('scale'),pot:val('pot'),alpha:val('alpha'),holes:val('holes'),str:+val('str'),dx:val('dx')});
+const optsNow=()=>({font:val('font'),scale:+val('scale'),pot:val('pot'),alpha:val('alpha'),holes:val('holes'),dep:+val('dep'),nf:val('nf')});
 function draw(){
-  raf=0;cur=read();const o=optsNow(),{t}=cur,ps=t.size[0]>400?1:t.size[0]>250?1.6:2.2;
+  raf=0;cur=read();$('depO').textContent=(+val('dep')).toLocaleString(document.documentElement.lang,{minimumFractionDigits:1})+' '+tr('мм');const o=optsNow(),{t}=cur,ps=t.size[0]>400?1:t.size[0]>250?1.6:2.2;
   const r=render(cur,{...o,scale:ps,pot:false}),m=map(r,view,o),v=$('view');
   v.width=m.width;v.height=m.height;v.getContext('2d').drawImage(m,0,0);
   let[w,h]=t.size.map(x=>Math.round(x*2*o.scale));if(o.pot)[w,h]=[w,h].map(x=>2**Math.round(Math.log2(x)));
