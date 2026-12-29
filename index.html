@@ -147,7 +147,8 @@ section>label:not(.c)+label:not(.c),section>.c+label:not(.c){margin-top:12px}
     <label class="c"><input type="checkbox" id="hmap"><span>Додати карту висот у ZIP<small>Файл Plate_H</small></span></label>
     <label class="c"><input type="checkbox" id="pot"><span>Розміри степеня двійки<small>Зображення розтягується, наприклад до 2048×512. UV має займати всю текстуру.</small></span></label>
     <label class="c"><input type="checkbox" id="alpha" checked><span>Прозорі кути</span></label>
-    <label class="c"><input type="checkbox" id="holes"><span>Отвори під кріплення<small id="holesN" hidden>На кресленні стандарту для цього знака отворів немає</small></span></label>
+    <label class="c"><input type="checkbox" id="holes"><span>Отвори під кріплення<small id="holesN" hidden>На кресленні стандарту для цього знака отворів немає</small><small id="holesC" hidden>Винт закриває отвір</small></span></label>
+    <label>Винти<select id="scr"><option value="">Без винтів</option><option value="ph">З хрестовим шліцом</option><option value="phb">З хрестовим шліцом, чорні</option><option value="hex">Болти з шестигранною головкою</option></select><small id="scrN" hidden>На кресленні стандарту отворів немає, місця винтів приблизні</small></label>
     <label>Бруд <output id="dirtO" for="dirt"></output><input type="range" id="dirt" min="0" max="100" step="5" value="0"></label>
     <label id="rustL">Іржа <output id="rustO" for="rust"></output><input type="range" id="rust" min="0" max="100" step="5" value="0"><small>Є лише на старих сталевих знаках, до 1995 року</small></label>
     <input type="hidden" id="seed" value="1"><button type="button" id="spots" hidden>Інший малюнок плям</button>
@@ -225,6 +226,13 @@ const EN={"Контакти":"Contacts","Формат файлів":"File format
 "Прозорі кути":"Transparent corners",
 "Отвори під кріплення":"Mounting holes",
 "На кресленні стандарту для цього знака отворів немає":"The standard drawing of this plate has no holes",
+"Винти":"Screws",
+"Без винтів":"No screws",
+"З хрестовим шліцом":"Phillips head",
+"З хрестовим шліцом, чорні":"Phillips head, black",
+"Болти з шестигранною головкою":"Hex head bolts",
+"На кресленні стандарту отворів немає, місця винтів приблизні":"The standard drawing has no holes, so the screw positions are approximate",
+"Винт закриває отвір":"The screw covers the hole",
 "Бруд":"Dirt",
 "Іржа":"Rust",
 "Є лише на старих сталевих знаках, до 1995 року":"Only on old steel plates, before 1995",
@@ -487,8 +495,8 @@ function free(t,fe,im,cx=278,mw=434){ // пропорційний набір, п
 /* ---------- введення ---------- */
 const GROUPS=[['Сучасні, з 2015','std square ev sqev taxi etaxi mstd mev pstd pev'],['Іменні','own oldown'],['Старі, 2004–2015','old oldsq oldsqb'],['Україна, 1995–2004','u95 u95q u95p m95'],['Україна, 1992–1995','u93 u93g u92 u92g u92q u92p u92t m92'],['СРСР, 1980–1992','s80 s80g s80q s80p m80'],['СРСР, 1959–1980','s59 s59q s59p m59'],['СРСР, 1946–1959','s46 s46q m46'],['Транзитні','temp deal mtemp mdeal ptemp pdeal'],['Дипломатичні','dip dipo dipsq'],['Державні служби','pol dept mil polsq deptsq mmil'],['З євросмугою','euro eurosq euroown']].map(([n,k])=>[n,k.split(' ')]);
 const groupsOf=v=>GROUPS.map(([n,k])=>[n,k.filter(x=>T[x].veh===v)]).filter(g=>g[1].length);
-const FI=['veh','type','region','code','dealer','dk','country','num','let','series','serSel','mil','text','svc','sym','font','scale','fmt','copies','hmap','pot','alpha','holes','dirt','rust','seed','dep','nf'];
-const DEF={veh:'car',type:'std',region:'0',code:'AA',dealer:'1',dk:'CD',country:'014',num:'1234',let:'А',series:'AB',serSel:'AD',mil:'A9',text:'КОЗАК',svc:'E',sym:'coat',font:'ua',scale:'2',fmt:'dds',copies:false,hmap:false,pot:false,alpha:true,holes:false,dirt:'0',rust:'0',seed:'1',dep:'1.5',nf:'ac'};
+const FI=['veh','type','region','code','dealer','dk','country','num','let','series','serSel','mil','text','svc','sym','font','scale','fmt','copies','hmap','pot','alpha','holes','scr','dirt','rust','seed','dep','nf'];
+const DEF={veh:'car',type:'std',region:'0',code:'AA',dealer:'1',dk:'CD',country:'014',num:'1234',let:'А',series:'AB',serSel:'AD',mil:'A9',text:'КОЗАК',svc:'E',sym:'coat',font:'ua',scale:'2',fmt:'dds',copies:false,hmap:false,pot:false,alpha:true,holes:false,scr:'',dirt:'0',rust:'0',seed:'1',dep:'1.5',nf:'ac'};
 const opts=(el,arr,keep)=>{el.innerHTML=arr.map(([v,t])=>`<option value="${v}">${tr(t)}</option>`).join('');if(arr.some(a=>a[0]===keep))el.value=keep};
 opts($('dealer'),[...'0123456789'].map(d=>[d,'T'+d]),'1');
 const val=i=>$(i).type==='checkbox'?$(i).checked:$(i).value;
@@ -510,7 +518,7 @@ function sync(want={}){
   $('font').parentElement.hidden=!t.de; // німецький лише там, де de:1
   if(t.f.includes('sym'))opts($('sym'),t.sy,want.sym??$('sym').value);
   if(t.f.includes('sym')&&['ua','oldua'].includes($('sym').value))$('region').parentElement.hidden=true;
-  $('rustL').hidden=!t.steel;$('holesN').hidden=!($('holes').disabled=!holesOf(t).length);
+  $('rustL').hidden=!t.steel;const nh=!holesOf(t).length,sc=!!val('scr');$('holes').disabled=nh||sc;$('holesN').hidden=!nh;$('holesC').hidden=nh||!sc;$('scrN').hidden=!nh||!sc;
   $('feH').hidden=!(t.f.includes('text')&&$('font').value==='fe');
   const n=t.n||4;$('num').maxLength=n;$('numL').textContent=tr(n===3?'Порядковий номер (3 цифри)':n===5?'Цифри (5)':'Цифри (4)');
   if($('num').value.length===n-1&&n===5&&!want.num)$('num').value='0'+$('num').value;
@@ -674,6 +682,28 @@ const cl=v=>v<0?0:v>1?1:v,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
 /* Отвори під кріплення, центр у мм, діаметр 7. ДСТУ 3650:2012: 520 × 112 — 2 отвори через 480, 220 × 174 — 2 через 170.
    hl у типі: креслення ГОСТ 3207-65, ГОСТ 3207-77 і ДСТУ для решти. Порожній список: на кресленні стандарту отворів немає */
 const holesOf=t=>t.hl||({520:[[20,56],[500,56]],220:[[25,87],[195,87]]})[t.size[0]]||[];
+/* Винти стоять там, де отвори. dr: де на кресленні отворів немає, місця підібрані між символами, як свердлять вручну */
+const DR={300:[[14,75],[286,75]],140:[[12,57],[128,57]],400:[[141,56],[265,31]],280:[[36,41],[244,41]],210:[[32,38],[178,38]]};
+const boltsOf=(t,o)=>{const l=holesOf(t);return l.length||!o.scr?l:DR[t.size[0]]||[]};
+/* Головка винта в мм: ph, phb — напівкругла Ø 10,8 з хрестовим шліцом (оцинкована, чорна), hex — болт М6 під ключ 10 з шайбою Ø 13 */
+function screws(t,key,o,up,c,H,w,h,sx,sy){
+  const im=c.getImageData(0,0,w,h),p=im.data,g=rng(hash(key+'@'+(o.seed||1))),n=noise(7),MM=(1-BASE)/1.5,hex=o.scr==='hex',R=hex?6.5:5.4,aa=.5*(1/sx+1/sy),blk=o.scr==='phb';
+  const edge=(d,r)=>cl((r-d)/aa+.5); // згладжений край
+  for(const[X,Y]of boltsOf(t,o)){const an=g()*Math.PI,ca=Math.cos(an),sa=Math.sin(an),E=R+3;
+    for(let y=Math.max(0,(Y-E)*sy|0);y<=Math.min(h-1,(Y+E)*sy|0);y++)for(let x=Math.max(0,(X-E)*sx|0);x<=Math.min(w-1,(X+E)*sx|0);x++){
+      const a=(x+.5)/sx-X,b=(y+.5)/sy-Y,d=Math.hypot(a,b),i=y*w+x,j=i*4;if(d>E||!p[j+3])continue;
+      const u=a*ca+b*sa,v=b*ca-a*sa,cov=edge(d,R),sh=1-.42*Math.exp(-Math.max(0,d-R)/.8)*(1-cov); // тінь під головкою
+      for(let q=j;q<j+3;q++)p[q]*=sh;
+      let hh,k=1;
+      if(hex){let ap=0;for(let q=0;q<3;q++)ap=Math.max(ap,Math.abs(u*Math.cos(q*Math.PI/3)+v*Math.sin(q*Math.PI/3)));
+        const m=edge(ap,5)*edge(d,5.6),cham=Math.max(0,d-4.7)*.6;hh=1.1*ss(R+.01,R-.5,d)*(1-m)+m*(4-cham-.35*ss(3.1,2.9,d));k=1-.4*(1-m)*Math.exp(-Math.max(0,ap-5)/.5)}
+      else{const f=Math.min(1,d/R),U=Math.abs(u),V=Math.abs(v),w1=.95-.12*Math.max(U,V),arm=Math.max(edge(V,w1)*edge(U,2.9),edge(U,w1)*edge(V,2.9));
+        hh=.7+1.7*Math.sqrt(1-f*f*.96)-arm*1.25*(1-.25*Math.max(U,V)/2.9);k=1-.62*arm}
+      const z=(blk?34:176)*k*(.93+.14*n(X+a*3,Y+b*3))*(1-.12*ss(R-.7,R,d));
+      p[j]+=(z-p[j])*cov;p[j+1]+=(z*1.005-p[j+1])*cov;p[j+2]+=(z*(blk?1.02:1.012)-p[j+2])*cov;
+      H[i]+=(BASE+MM*hh-H[i])*cov;if(up)up[i]+=((blk?.9:.75)-up[i])*cov}}
+  c.putImageData(im,0,0);
+}
 function wear(t,key,o,up,c,H,w,h,sx,sy){
   const A=o.dirt||0,B=t.steel?o.rust||0:0;if(!A&&!B)return;
   const[mw,mh]=t.size,sd=hash(key+'#'+(o.seed||1)),n1=noise(sd),n2=noise(sd^0x5bd1e995),n3=noise(sd^0x1b873593),dark=parseInt(t.bg.slice(1,3),16)<90?1:0,MM=(1-BASE)/1.5; // MM: 1 мм товщини в одиницях H
@@ -683,7 +713,7 @@ function wear(t,key,o,up,c,H,w,h,sx,sy){
   const bare=B?new Float32Array(w*h):null;
   if(B){ /* За фото справжніх знаків: фарба відлітає гострими лусочками, купками біля країв і отворів; під нею темно-коричневий метал,
             навколо жовтуваті плями. Світла фарба на опуклих місцях стирається до рудого, при сильній іржі край береться кіркою */
-    const g=rng(sd^99),R=Float32Array.from({length:65536},g),hs=holesOf(t),run=new Float32Array(w),dec=Math.exp(-1/(9*sy)),cut=t.cut;
+    const g=rng(sd^99),R=Float32Array.from({length:65536},g),hs=boltsOf(t,o),run=new Float32Array(w),dec=Math.exp(-1/(9*sy)),cut=t.cut;
     const flake=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y);let d=9,v=0;for(let b=Y-1;b<=Y+1;b++)for(let a=X-1;a<=X+1;a++){const i=(b&255)<<8|a&255,u=a+R[i]-x,z=b+R[i+7919&65535]-y,q=u*u+z*z;if(q<d){d=q;v=R[i+30011&65535]}}return v};
     for(let y=0;y<h;y++){const Y=(y+.5)/sy;for(let x=0;x<w;x++){const i=y*w+x,j=i*4;if(!p[j+3])continue;const X=(x+.5)/sx,U=up[i],L=(p[j]*.3+p[j+1]*.6+p[j+2]*.1)/255;
       let e=Math.min(X,mw-X,Y,mh-Y);if(cut&&Y>cut[0]){const k=(mh-cut[0])/Math.hypot(cut[1],mh-cut[0]);e=Math.min(e,(Math.min(X,mw-X)-(Y-cut[0])*cut[1]/(mh-cut[0]))*k)}
@@ -766,11 +796,12 @@ function render({t,d},o){
   // висота: символи й рамка витиснуті назовні
   const f=mk(w,h),g=f.getContext('2d',{willReadFrequently:true});g.scale(sx,sy);frame(g);
   let fr=alphaOf(f,w,h);for(let i=0;i<fr.length;i++)fr[i]=Math.max(fr[i],mask[i]);const up=o.dirt||o.rust?Float32Array.from(fr):null;fr=relief(fr,w,h,sx,sy);
-  const hs=o.holes?holesOf(t):[];let z=null,za=null;
+  const hs=o.holes&&!o.scr?holesOf(t):[],key=lines.map(l=>l[0]).join('/');let z=null,za=null;
   if(hs.length){z=mk(w,h);const zc=z.getContext('2d',{willReadFrequently:true});zc.scale(sx,sy);for(const[X,Y]of hs){zc.beginPath();zc.arc(X,Y,3.5,0,7);zc.fill()}
     za=alphaOf(z,w,h);for(let i=0;i<fr.length;i++)fr[i]*=1-za[i]}
   const H=blur(fr,w,h,Math.round(.12*sx),Math.round(.12*sy));
-  if(up){wear(t,lines.map(l=>l[0]).join('/'),o,up,c,H,w,h,sx,sy);if(z)for(let i=0;i<H.length;i++)H[i]*=1-za[i]}
+  if(o.scr)screws(t,key,o,up,c,H,w,h,sx,sy);
+  if(up){wear(t,key,o,up,c,H,w,h,sx,sy);if(z)for(let i=0;i<H.length;i++)H[i]*=1-za[i]}
   if(z){ // вирізаємо після бруду, щоб він не потрапляв у сам отвір
     c.globalCompositeOperation='destination-out';c.drawImage(z,0,0);c.globalCompositeOperation='source-over';
     if(!o.alpha){c.globalCompositeOperation='destination-over';c.fillStyle='#050505';c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over'}}
@@ -822,7 +853,7 @@ function map(r,kind,o){
 
 /* ---------- сторінка ---------- */
 let view='lit',cur=null,raf=0;
-const optsNow=()=>({font:val('font'),scale:+val('scale'),pot:val('pot'),alpha:val('alpha'),holes:val('holes'),dep:+val('dep'),nf:val('nf'),dirt:val('dirt')/100,rust:val('rust')/100,seed:val('seed')});
+const optsNow=()=>({font:val('font'),scale:+val('scale'),pot:val('pot'),alpha:val('alpha'),holes:val('holes'),scr:val('scr'),dep:+val('dep'),nf:val('nf'),dirt:val('dirt')/100,rust:val('rust')/100,seed:val('seed')});
 function draw(){
   raf=0;cur=read();for(const i of['dirt','rust'])$(i+'O').textContent=val(i)+' %';$('spots').hidden=!(+val('dirt')||cur.t.steel&&+val('rust'));$('depO').textContent=(+val('dep')).toLocaleString(document.documentElement.lang,{minimumFractionDigits:1})+' '+tr('мм');const o=optsNow(),{t}=cur,ps=t.size[0]>400?1:t.size[0]>250?1.6:2.2;
   const r=render(cur,{...o,scale:ps,pot:false}),m=map(r,view,o),v=$('view');
@@ -834,7 +865,7 @@ function draw(){
 }
 const go=()=>{raf||=requestAnimationFrame(draw)};
 function load(s){for(const i of FI){const e=$(i);if(!(i in s))continue;if(e.type==='checkbox')e.checked=s[i];else e.value=s[i]}sync(s);go()}
-document.querySelector('main').addEventListener('input',e=>{if(e.target.id==='font')fpref=e.target.value;if(['veh','type','region','code','font','sym'].includes(e.target.id))sync();$('msg').textContent='';go()});
+document.querySelector('main').addEventListener('input',e=>{if(e.target.id==='font')fpref=e.target.value;if(['veh','type','region','code','font','sym','scr'].includes(e.target.id))sync();$('msg').textContent='';go()});
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);go()};
 const pick=a=>a[Math.random()*a.length|0],dig=n=>String(1+Math.random()*(10**n-1)|0).padStart(n,'0');
 $('rnd').onclick=()=>{
