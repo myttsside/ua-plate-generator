@@ -45,7 +45,7 @@ button.go{background:var(--yellow);color:#101a2c;border-color:#101a2c;font-weigh
 button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
 main{padding-block:34px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px 56px}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
 label{display:block;font-weight:500}
 label.w,p.w,div.w{grid-column:1/-1}
 select,input[type=text],input[type=number]{display:block;width:100%;font:inherit;height:46px;margin-top:5px;padding:0 12px;border:1.5px solid var(--line);border-radius:7px;background:var(--box);color:var(--ink)}
@@ -76,6 +76,7 @@ footer p{margin:0;max-width:75ch}
 #rlist .tg{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));padding-top:4px}
 #rlist .to{flex-direction:row;gap:12px;padding:5px 10px;font-size:15px;text-align:left}
 .arm,.to .arm{width:40px;height:44px;flex:none;display:block;background:0 0/2700% 100% no-repeat}
+#rname{font-size:14px;line-height:1.25}
 #rbtn .arm{width:31px;height:34px}
 .arm.diia,.arm.kv{background-position:center;background-size:90% auto}
 .arm.diia{background-image:url("data:image/svg+xml,%3Csvg width=%221000%22 height=%221000%22 viewBox=%220 0 1000 1000%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M500 1000C719.101 1000 840.901 1000 920.45 920.45C1000 840.901 1000 719.174 1000 500C1000 280.826 1000 159.099 920.45 79.5496C840.901 0 719.101 0 500 0C280.899 0 159.099 0 79.5496 79.5496C0 159.099 0 280.899 0 500C0 719.101 0 840.901 79.5496 920.45C159.099 1000 280.899 1000 500 1000Z%22 fill=%22black%22/%3E%3Cpath d=%22M687.788 401.139C650.017 401.139 621.983 430.297 621.983 466.273C621.983 495.648 642.637 518.568 668.784 525.35L615.183 607.457H665.248L710.817 531.044H744.925V607.457H786.722V401.139H687.788ZM693.536 496.138C676.346 496.138 665.702 482.647 665.702 467.27C665.702 451.893 675.457 437.242 693.536 437.242H744.979V496.138H693.536Z%22 fill=%22white%22/%3E%3Cpath d=%22M458.891 401.139L445.019 439.327L501.939 439.001L468.229 562.632C458.619 598.68 496.19 625.916 528.25 604.718L601.163 555.252L579.693 523.7L506.871 574.146L555.957 401.139H458.891Z%22 fill=%22white%22/%3E%3Cpath d=%22M537.391 374.611C553.365 374.611 566.314 362.944 566.314 348.553C566.314 334.162 553.365 322.496 537.391 322.496C521.418 322.496 508.469 334.162 508.469 348.553C508.469 362.944 521.418 374.611 537.391 374.611Z%22 fill=%22white%22/%3E%3Cpath d=%22M389.86 569.374V353.192H229.473V468.572C229.473 522.863 213.752 556.427 204.486 569.283H185.483V663.575H226.155V607.834H378.219V663.666H418.873V569.374H389.86ZM269.91 466.197V391.543H348.154V569.247H247.153C256.31 554.269 269.91 516.154 269.91 466.197Z%22 fill=%22white%22/%3E%3C/svg%3E")}
@@ -125,6 +126,7 @@ section>label:not(.c)+label:not(.c),section>.c+label:not(.c){margin-top:12px}
       <label data-f="dk">Категорія<select id="dk"><option value="CD">CD, дипломатичний персонал</option><option value="CC">CC, почесні консульства</option><option value="S">S, технічний персонал</option></select></label>
       <label data-f="country">Код представництва<input type="text" id="country" maxlength="3" inputmode="numeric" autocomplete="off"><small>001–199 посольства, 200–299 організації, 300–399 консульства</small></label>
       <label data-f="num"><span id="numL">Цифри</span><input type="text" id="num" inputmode="numeric" autocomplete="off"></label>
+      <label data-f="let">Літера серії<input type="text" id="let" maxlength="1" autocomplete="off" autocapitalize="characters"></label>
       <label data-f="series">Серія<input type="text" id="series" maxlength="2" autocomplete="off" autocapitalize="characters"><small id="serH"></small></label>
       <label data-f="serSel">Серія<select id="serSel"></select></label>
       <label data-f="mil">Серія (літера і цифра)<input type="text" id="mil" maxlength="2" autocomplete="off" autocapitalize="characters"><small>Авто: А В Е К Н Р С Т, причепи: І М О Х, транспортна служба: Г2</small></label>
@@ -157,7 +159,7 @@ section>label:not(.c)+label:not(.c),section>.c+label:not(.c){margin-top:12px}
   <a href="https://discord.gg/vFwbM6y33n" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
   <a href="https://www.patreon.com/cw/myttsskwshop" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg>Patreon</a>
   <a href="https://www.instagram.com/myttsskwshop?igsh=OXFtY2NtY2tzaXZx&amp;utm_source=qr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a>
-</nav><p>Шрифти, розміри і синю зону відтворено за єдиними зразками з <a href="https://zakon.rada.gov.ua/laws/show/z0353-21">наказу МВС № 166</a> (редакція від 16.12.2025). Транзитні знаки автосалонів і дипломатичні до 2026 року в цій редакції відсутні, їх відтворено наближено. Смугу євро-знаків придумано для ігор, в Україні такого зразка немає. Збіг із реальним номером випадковий.</p></footer>
+</nav><p>Шрифти, розміри і синю зону відтворено за єдиними зразками з <a href="https://zakon.rada.gov.ua/laws/show/z0353-21">наказу МВС № 166</a> (редакція від 16.12.2025). Транзитні знаки автосалонів і дипломатичні до 2026 року в цій редакції відсутні, їх відтворено наближено. Знаки до 2004 року відтворено за фото і схемами, їхні розміри наближені. Смугу євро-знаків придумано для ігор, в Україні такого зразка немає. Збіг із реальним номером випадковий.</p></footer>
 
 <script>
 {
@@ -228,7 +230,28 @@ const EN={"Контакти":"Contacts","Формат файлів":"File format
 "Лише відкриту карту":"Only the open map",
 "Шрифти, розміри і синю зону відтворено за єдиними зразками з":"Fonts, sizes and the blue band follow the official samples in",
 "наказу МВС № 166":"Interior Ministry order No. 166",
-"(редакція від 16.12.2025). Транзитні знаки автосалонів і дипломатичні до 2026 року в цій редакції відсутні, їх відтворено наближено. Смугу євро-знаків придумано для ігор, в Україні такого зразка немає. Збіг із реальним номером випадковий.":"(version of 16 December 2025). Dealer transit plates and diplomatic plates used before 2026 are not in that version, so they are approximate. The euro band was made up for games, Ukraine has no such plate. Any match with a real plate is a coincidence.",
+"(редакція від 16.12.2025). Транзитні знаки автосалонів і дипломатичні до 2026 року в цій редакції відсутні, їх відтворено наближено. Знаки до 2004 року відтворено за фото і схемами, їхні розміри наближені. Смугу євро-знаків придумано для ігор, в Україні такого зразка немає. Збіг із реальним номером випадковий.":"(version of 16 December 2025). Dealer transit plates and diplomatic plates used before 2026 are not in that version, so they are approximate. Plates from before 2004 follow photos and diagrams, and their sizes are approximate. The euro band was made up for games, Ukraine has no such plate. Any match with a real plate is a coincidence.",
+"Україна, 1995–2004":"Ukraine, 1995–2004",
+"Україна, 1992–1995":"Ukraine, 1992–1995",
+"СРСР, 1980–1992":"USSR, 1980–1992",
+"СРСР, 1959–1980":"USSR, 1959–1980",
+"СРСР, 1946–1959":"USSR, 1946–1959",
+"Дворядний, на вантажівки":"Two-row, for trucks",
+"Причіп":"Trailer",
+"Трактор":"Tractor",
+"Приватний":"Private",
+"Приватний, з прапором":"Private, with flag",
+"Приватний, без прапора":"Private, no flag",
+"Державний":"State-owned",
+"Державний, з прапором":"State-owned, with flag",
+"Державний, без прапора":"State-owned, no flag",
+"Державний, дворядний":"State-owned, two-row",
+"Передній":"Front",
+"Задній":"Rear",
+"Цифри (5)":"Digits (5)",
+"Введіть 5 цифр.":"Enter 5 digits.",
+"Літера серії":"Series letter",
+"Літера серії: одна з":"Series letter: one of",
 "Сучасні, з 2015":"Current, since 2015",
 "Іменні":"Vanity",
 "Старі, 2004–2015":"Old, 2004–2015",
@@ -325,7 +348,17 @@ V:{"0":[38.9,"M0 22A38 22 0 0 1 38 0H62A38 22 0 0 1 100 22V78A38 22 0 0 1 62 100
 FN.L.W[0]=66;FN.N={'Ґ':[41,FN.V['Ґ'][1]]};
 for(const k in FN.M)if(/[А-ЯЄІЇ]/.test(k))FN.N[k]=[FN.M[k][0]*70/76,FN.M[k][1]??FN.L[k][1]];
 FN.O={B:[50.5],P:[50.5],E:[48.5]}; // старий зразок: ширші літери, решта як у L
-const FH={O:[70,10.3,9.8],N:[70,10.3,9.8],L:[70,10.3,9.8],S:[40,6.5,5.8],M:[76,11.2,11.2],V:[70,11,11]}; // висота, штрих літер, штрих цифр
+/* До 2004 року. m: мала перша літера 1980–1994. B і b: цифри й літери чорних знаків 1959, J і j: жовтих 1946. Зведено за фото; 1 у кінці: контур повний */
+FN.M['Э']=[43.6,"M-1 22A54 50 0 1 1-1 78M100 48H24"];FN.M['-']=[26];FN.m=FN.M;
+FN.B={...FN.M,1:[27,"M-20 1H55M55-9V109M-20 100H120",1],2:[52],3:[50,"M5 17A46 23.5 0 0 1 50 0A45 23 0 0 1 50 46H38M50 46A50 27 0 0 1 50 100A50 27 0 0 1 2 81",1],4:[50,"M76-9V109M84-10L0 74H120",1],5:[52],6:[53,"M0 73A50 27 0 1 0 100 73A50 27 0 1 0 0 73C0 48 30 24 58-12",1],7:[49],8:[50],9:[53,"M100 27A50 27 0 1 0 0 27A50 27 0 1 0 100 27C100 52 70 76 42 112",1],0:[48],'-':[23]};
+FN.b={};for(const k in FN.M)if(!/[\d-]/.test(k))FN.b[k]=[FN.M[k][0]*.79+(k==='I'?-1.4:0),FN.M[k][1]??FN.L[k][1]];
+Object.assign(FN.b,{'У':[40,FN.V['У'][1],1],O:[42.5],C:[41,FN.L.C[1]],A:[39],B:[42]});
+FN.J={0:[39,"M0 14Q0 0 22 0H78Q100 0 100 14V86Q100 100 78 100H22Q0 100 0 86Z",1],1:[31,"M-20 1H55M55-9V109M-20 100H120",1],2:[40,"M0 19V14Q0 0 22 0H78Q100 0 100 14V30Q100 39 88 47L-6 106M-20 100H120",1],3:[39,"M0 16V14Q0 0 22 0H78Q96 0 96 14V34Q96 46 78 46H30M78 46Q100 46 100 60V86Q100 100 78 100H22Q0 100 0 86V83",1],
+4:[43],5:[39,"M112 0H4V44H78Q100 44 100 58V86Q100 100 78 100H22Q0 100 0 86V83",1],6:[39,"M100 17V14Q100 0 78 0H22Q0 0 0 14V86Q0 100 22 100H78Q100 100 100 86V57Q100 43 78 43H0",1],7:[41],8:[39,"M22 0H78Q96 0 96 14V34Q96 46 78 46H22Q4 46 4 34V14Q4 0 22 0ZM22 46H78Q100 46 100 60V86Q100 100 78 100H22Q0 100 0 86V60Q0 46 22 46Z",1],9:[39,"M0 83V86Q0 100 22 100H78Q100 100 100 86V14Q100 0 78 0H22Q0 0 0 14V43Q0 57 22 57H100",1],'-':[24]};
+FN.j={};for(const k in FN.V)if(!/\d/.test(k))FN.j[k]=[FN.V[k][0]*.86+1.5,FN.V[k][1]];
+FN.j['З']=[42,FN.J[3][1],1];FN.j['У']=[35,"M-6-12L52 62M-20 100H8Q27 100 35 84L107-24",1];FN.j['Э']=[38,"M0 21A38 22 0 0 1 38 0H62A38 22 0 0 1 100 22V78A38 22 0 0 1 62 100H38A38 22 0 0 1 0 79M100 48H30"];FN.j.I=[10,FN.L.I[1],1];
+const FAM={m:'M',j:'V'}; // чиї діагоналі й хвостики має літера
+const FH={m:[76,13.4,13.4],B:[76,13.5,13.5],b:[42,8,8],J:[80,11.4,11.4],j:[46,8.8,8.8],O:[70,10.3,9.8],N:[70,10.3,9.8],L:[70,10.3,9.8],S:[40,6.5,5.8],M:[76,11.2,11.2],V:[70,11,11]}; // висота, штрих літер, штрих цифр
 const CYR={'А':'A','В':'B','С':'C','Е':'E','Н':'H','І':'I','К':'K','М':'M','О':'O','Р':'P','Т':'T','Х':'X'};
 const norm=s=>[...s.toUpperCase()].map(c=>CYR[c]||c).join('');
 
@@ -348,7 +381,51 @@ const tmp=d=>[[d.pre,[77,113],41,50,'S'],[d.ser,[182,245],21,70,'L'],[d.num,[322
 const dp3=(a,d)=>[[a,a.length>1?(d.fe?[81,134]:[79,139]):[112],21,70,'L'],[d.country,d.fe?[196,246,296]:[211,256.5,302],21,70,'L'],[d.num,d.fe?[376,426,476]:[376,422.5,469],21,70,'L']];
 const cSer='region code num series'.split(' '),A='[ABCEHIKMOPTX]{2}';
 const reS=new RegExp(`^${A}$`),reC=new RegExp(`^(${A}|X[FGJLNRSUVYZ]|F[FGJLNRSUVYZ]|C[FGJLNRSUY])$`),reE=/^(U[A-PR-UXY]|Q[A-UXY]|[ZY][A-PR-VX-Z])$/;
+/* Серії до 2004 року за областями, порядок як у REG */
+const SR=Object.entries({
+ u95:'КА КВ КЕ КІ КН КТ ІІ ОО|КК КМ КХ|КР КО РК|ВІ ВТ ВХ|ВО ВК ВМ|АА АВ АЕ АН АК АІ СМ|ЕА ЕВ ЕК ЕН ЕО ЕС ЕЕ|ВА ВВ ВЕ ОІ|РЕ РТ РР|НА НЕ НС НО НР НВ|ІВ ІС ІЕ|ОН ОМ ОС|АМ АР АО АТ АХ АС ІА|ТА ТВ ТС ТН ТТ ТО|НІ НК НТ|ОА ОВ ОЕ ОК ОТ|СК СН СС|РА РВ РО|СА СВ СЕ|ТІ ТЕ ТК|ХА ХК ХВ ХР|ХО ХН|ХМ ХІ|МА МВ МЕ МТ|ММ МН МК|МО МР МС|КС',
+ u92:'КІ КИ|КХ МІ|МЯ КР|ВІ ВХ|ВН ВЯ|ЯА АЕ ДН|ЯН|ІО|ІК|ЯТ|ІВ|ЕІ|АІ|ІН|НІ|ОІ ОЯ|ІХ|РВ|СІ|ТІ ТЕ|ХА ХІ ХК|ХО|ХМ ТЯ|РК РС|РМ|ІС',
+ p92:'КІ СЯ|КХ МІ|НЯ КР|ВІ ХО|ВН|ХХ ЯВ ЯС|ХЕ ЯМ ЯН|НН|НМ|ЕЕ ЯЯ ЯХ|ЕЯ|ВС ЕІ|ВР АІ|ХР ІН|НК НІ|ОЕ ОЯ РХ|ХТ ІХ|РВ|ОТ|ТЕ ТІ|ХА ХІ|ХН|ХМ|РК ІА|ХВ|ОХ ОІ',
+ t92:'КС КТ|КА КЯ|КН КО|ВЕ ВЯ|ВК ВМ|АА АВ|ТК ТМ|АЕ АК|СК СМ|ВО ВТ|МА МВ|КЕ КМ|ЯА ЯК|ЕА ЕМ|МК ММ|ОК ОМ|НО НР|РА РЕ|СА СВ|ТА ТВ|ТН ТО|ЕН ЕО|ЕР ЕС|МН МО|ЯО ЯР|РМ РН',
+ s80:'КИ ХТ|КХ|КР|ВИ|ВН|ДН ДП|ДО ДЦ|ЖИ|ЗА|ЗП|ИФ|КД|ВГ|ЛВ|НИ|ОД|ПО|РВ|СУ|ТЕ|ХА ХК|ХО|ХМ|ЧК|ЧН|ЧВ',
+ p80:'КИ УЧ УШ|КХ ФЛ ФМ ФН|КР ЦД ЦР ЦС|ВИ ВЦ ХО|ВН ВЧ|ДМ ДН ДО ДП ДР ДХ ДЭ ХХ|ДЕ ДЛ ДФ СЖ СЛ ХЕ|ЖИ ЖК НН|ЗА ЗТ НМ|ЕЕ ЗО ЗП ЗР ЗС|ИГ ИД ЕН|ВС КД ФА|ВП ВР ЛУ ЛФ|ЛВ ЛС ХР|НИ НК|ОГ ОД ОЕ ОЭ ОЯ|ПО ПТ ХТ|РВ РИ|ОТ СИ СУ|ТЕ ТЖ|ХА ХГ ХЦ ХЮ ХЯ|ХД ХЖ ХИ ХН ХШ|ХЛ ХМ ХФ|РК ЧК ЧЛ ЧМ|ХВ ЧН ЧО|ОХ ЧВ ЧЦ',
+ s59:'КИ ХТ|КХ|КР ЦС|ВИ|ВН|ДН ДП|ДО ДЦ СЛ|ЖИ|ЗА|ЗП ЗР|ИФ СЯ|КД|ВГ ЛУ|ЛВ ДР|НИ|ОД ОЕ|ПО|РВ|СУ|ТЕ|ХА ХК|ХО|ХМ|ЧК|ЧН|ЧВ',
+ s46:'УЧ УШ УЭ УЮ ЩА ЩБ ЯЮ ЯЯ|ФН ФО ФП ФР ЩС|КМ КЯ ЦЛ ЦР ЦС ЦЧ|ЖЮ УА УЦ ЩК ЩЦ|ПТ УВ ЩШ|УИ ЧУ ЧЯ ГЩ УК ФЩ ХЯ ЧГ ЩО ЩЮ|ПУ ПФ ПЮ УУ УФ УХ УЩ ХХ ЧЕ ЧУ ЧФ ЩЕ ЩЖ ЩЗ ЩИ ЩХ ЩР|ПЯ УМ УН ЩЯ|УЛ ЩР ЯХ|ЖГ УО УП ЩТ ЩУ|ТЦ ФУ|ТФ ФА ФБ ХЭ|УБ УГ УД УЕ ЩД ЩЛ ЩМ|ФВ ЩВ ЩГ ТХ УЯ УЖ УЗ|ФД ФЕ ЩП|ФЖ ЧД ЧС ЧТ ФГ ФЗ ФИ УР ЩФ|ТУ ФК ФЛ ХЩ|ТЮ ФМ ЩН|ФС ФТ ЩЧ|ТЧ ФФ|ФХ ЧП ЧР ЧХ ФЦ ФЧ ХО|ТЭ ФШ ЩЩ|УС УТ ЩЭ ЯШ|ОЩ ТТ ТЯ|ФЭ ФЮ ЦН|ТЯ ФЯ'}).reduce((o,[k,v])=>(o[k]=v.split('|'),o),{});
+const LT='АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ',YS='#f3c30c',BS9='#151416',WS='#eceded';
+const oc={veh:'car',size:[520,112],bg:W,fg:K,band:null,ins:.6,bw:3.4,fr:8},oq={...oc,size:[288,228]},om={...oc,veh:'moto',size:[220,174]};
+const kc=.763,sm=(l,k=kc)=>l.map(([s,x,y,h,f])=>[s,x.map(v=>v*k),y*k,h*k,f]); // мотоциклетний знак: той самий рисунок, цифри 58 мм замість 76
+const N4=[56.7,115,175,234.7],pv=d=>[[d.let,[57.8],35,58,'m'],[d.num,[126,185,245.6,300],17.6,76,'M'],[d.code,[377,454.5],17.6,76,'M']];
+const gv=d=>[[d.num,[56,115.5,177,238],17.6,76,'M'],[d.code+d.let,[326,395,460.6],17.6,76,'M']];
+const gq=d=>[[d.num,[51,111,179,237.6],22.6,76,'M'],[d.code+d.let,[78,152,219.7],128.4,76,'M']];
+const pq=d=>[[d.num,N4,25.6,76,'M'],[d.code,[113.5,182],128,76,'M']];
+const bk={...oc,rim:1,bg:BS9,fg:WS,ins:5,bw:4,fr:9},ye={...bk,bg:YS,fg:K},ds=n=>n.slice(0,2)+'-'+n.slice(2);
+const fr='region code num'.split(' '),fl=[...fr,'let'];
+const u92={sr:SR.u92,lt:LT+'І'},s80={sr:SR.s80,lt:LT},s59={sr:SR.s59,lt:LT};
 const T={
+ u95:{...oc,name:'Звичайний',sr:SR.u95,n:5,f:fr,fl:[20.5,21,49,29],lay:d=>[[d.pre,[33.5,57],65,29,'M'],[d.num.slice(0,3)+'-'+d.num.slice(3),[104.7,154,208.7,249,287,343],17.6,76,'M'],[d.code,[409,476],17.6,76,'M']]},
+ u95q:{...oq,ins:3.4,bw:3.6,name:'Дворядний, на вантажівки',sr:SR.u95,n:5,f:fr,fl:[45,125,49,30],lay:d=>[[d.num,[43,94,145,195,245.5],26,76,'M'],[d.pre,[58,82.5],171,30,'M'],[d.code,[147,211],125,76,'M']]},
+ u95p:{...oq,ins:3.4,bw:3.6,cut:[101,62],name:'Причіп',sr:SR.u95,n:5,f:fr,lay:d=>[[d.num,[43.5,94,146,196,246.6],25,76,'M'],[d.code,[113.5,176],128,76,'M']]},
+ u93:{...oc,name:'Приватний, з прапором',...u92,f:fl,fl:[22,20.5,50,29.5],lay:d=>[['UA',[34.5,57.5],65,29,'M'],['|',[78.6],17,77,'M'],[d.let,[124],35,58,'m'],[d.num,[179,229.5,282,329.6],17.6,76,'M'],[d.code,[406.6,470],17.6,76,'M']]},
+ u93g:{...oc,name:'Державний, з прапором',...u92,f:fl,fl:[22,20.5,50,29.5],lay:d=>[['UA',[34.5,57.5],65,29,'M'],['|',[78.6],17,77,'M'],[d.num,[120,170,219,267],17.6,76,'M'],[d.code+d.let,[325,390,455],17.6,76,'M']]},
+ u92:{...oc,name:'Приватний, без прапора',...u92,f:fl,lay:pv},
+ u92g:{...oc,name:'Державний, без прапора',...u92,f:fl,lay:gv},
+ u92q:{...oq,name:'Державний, дворядний',...u92,f:fl,lay:gq},
+ u92p:{...oq,ins:3.4,bw:3.6,cut:[101,62],name:'Причіп',sr:SR.p92,f:fr,lay:pq},
+ u92t:{...oq,size:[288,206],cut:[112,69],name:'Трактор',sr:SR.t92,f:fr,lay:d=>[[d.num,N4,22,76,'M'],[d.code,[112,175],127,57,'M']]},
+ s80:{...oc,name:'Приватний',...s80,f:fl,lay:pv},
+ s80g:{...oc,name:'Державний',...s80,f:fl,lay:gv},
+ s80q:{...oq,name:'Державний, дворядний',...s80,f:fl,lay:gq},
+ s80p:{...oq,ins:3.4,bw:3.6,cut:[101,62],name:'Причіп',sr:SR.p80,f:fr,lay:pq},
+ s59:{...bk,size:[470,112],name:'Передній',...s59,f:fl,lay:d=>[[ds(d.num),[51,105,147.5,190,244],19,76,'B'],[d.code+d.let,[307,364,421],50,42,'b']]},
+ s59q:{...bk,size:[290,168],name:'Задній',...s59,f:fl,lay:d=>[[ds(d.num),[47,102,145,188,243],15,76,'B'],[d.code+d.let,[87,144,202],104,42,'b']]},
+ s59p:{...bk,size:[290,170],name:'Причіп',sr:SR.s59,f:fr,lay:d=>[[ds(d.num),[47,102,145,188,243],16,76,'B'],[d.code,[38,88],106,43,'b'],[norm('ПРИЦЕП'),[138.5,164,188,213,237,261],122,27,'M']]},
+ s46:{...ye,size:[400,115],name:'Передній',sr:SR.s46,f:fr,lay:d=>[[d.code,[53,107.5],17,45,'j'],[ds(d.num),[174,224,265,309,359],17,80,'J']]},
+ s46q:{...ye,size:[280,175],name:'Задній',sr:SR.s46,f:fr,lay:d=>[[d.code,[109,170],18,46,'j'],[ds(d.num),[43.6,97.5,142,187,239],77,80,'J']]},
+ m95:{...om,ins:3.4,bw:3.4,name:'Звичайний',sr:SR.u95,lt:'АВЕІКМНОРСТХ',f:fl,lay:d=>[[d.num,[50,86,138,174],19,58,'M'],[d.code+d.let,[60,111,162],99.5,58,'M']]},
+ m92:{...om,name:'Звичайний',...u92,f:fl,lay:d=>sm(gq(d))},
+ m80:{...om,name:'Звичайний',...s80,f:fl,lay:d=>sm(gq(d))},
+ m59:{...bk,veh:'moto',size:[210,132],ins:3.6,bw:3.4,name:'Звичайний',...s59,f:fl,lay:d=>[[ds(d.num),[33.6,75.6,107,138,180],11.5,58,'B'],[d.code+d.let,[54,105.5,158],76,42,'b']]},
+ m46:{...ye,veh:'moto',size:[210,132],ins:3.6,bw:3.4,name:'Звичайний',sr:SR.s46,f:fr,lay:d=>[[d.code,[81.6,130],18,40,'j'],[ds(d.num),[35,71,105,137,176],65.6,46.5,'J']]},
  std:{...car,de:1,name:'Звичайний',bg:W,fg:K,f:cSer,re:reC,h:'Для причепів серія починається з X, F або C, наприклад XF',lay:std},
  old:{...car,name:'Звичайний',bg:W,fg:K,f:cSer,band:null,ins:1.2,bw:4.2,fr:8.5,old:1,lay:d=>[[d.code,[82.7,139.8],21,70,'O'],[d.num,[206,252,298,344.5],21,70,'O'],[d.ser,[411,467.5],21,70,'O']]},
  oldsq:{...car,size:[300,150],bg:W,fg:K,f:cSer,band:null,ins:1.2,bw:4.2,fr:8.5,old:1,ob:[48,75,27,28.5,29,2.5,37],name:'Американський формат',lay:d=>[[d.code,[85.4,128.8],16.5,40,'S'],[d.ser,[214.9,258],16.5,40,'S'],[d.num,[109.6,153,196.6,238.9],77.5,57,'M']]},
@@ -392,23 +469,23 @@ function free(t,fe,im,cx=278,mw=434){ // пропорційний набір, п
 }
 
 /* ---------- введення ---------- */
-const GROUPS=[['Сучасні, з 2015','std square ev sqev taxi etaxi mstd mev pstd pev'],['Іменні','own oldown'],['Старі, 2004–2015','old oldsq oldsqb'],['Транзитні','temp deal mtemp mdeal ptemp pdeal'],['Дипломатичні','dip dipo dipsq'],['Державні служби','pol dept mil polsq deptsq mmil'],['З євросмугою','euro eurosq euroown']].map(([n,k])=>[n,k.split(' ')]);
+const GROUPS=[['Сучасні, з 2015','std square ev sqev taxi etaxi mstd mev pstd pev'],['Іменні','own oldown'],['Старі, 2004–2015','old oldsq oldsqb'],['Україна, 1995–2004','u95 u95q u95p m95'],['Україна, 1992–1995','u93 u93g u92 u92g u92q u92p u92t m92'],['СРСР, 1980–1992','s80 s80g s80q s80p m80'],['СРСР, 1959–1980','s59 s59q s59p m59'],['СРСР, 1946–1959','s46 s46q m46'],['Транзитні','temp deal mtemp mdeal ptemp pdeal'],['Дипломатичні','dip dipo dipsq'],['Державні служби','pol dept mil polsq deptsq mmil'],['З євросмугою','euro eurosq euroown']].map(([n,k])=>[n,k.split(' ')]);
 const groupsOf=v=>GROUPS.map(([n,k])=>[n,k.filter(x=>T[x].veh===v)]).filter(g=>g[1].length);
-const FI=['veh','type','region','code','dealer','dk','country','num','series','serSel','mil','text','svc','sym','font','scale','fmt','copies','hmap','pot','alpha','holes','dep','nf'];
-const DEF={veh:'car',type:'std',region:'0',code:'AA',dealer:'1',dk:'CD',country:'014',num:'1234',series:'AB',serSel:'AD',mil:'A9',text:'КОЗАК',svc:'E',sym:'coat',font:'ua',scale:'2',fmt:'dds',copies:false,hmap:false,pot:false,alpha:true,holes:false,dep:'1.5',nf:'ac'};
+const FI=['veh','type','region','code','dealer','dk','country','num','let','series','serSel','mil','text','svc','sym','font','scale','fmt','copies','hmap','pot','alpha','holes','dep','nf'];
+const DEF={veh:'car',type:'std',region:'0',code:'AA',dealer:'1',dk:'CD',country:'014',num:'1234',let:'А',series:'AB',serSel:'AD',mil:'A9',text:'КОЗАК',svc:'E',sym:'coat',font:'ua',scale:'2',fmt:'dds',copies:false,hmap:false,pot:false,alpha:true,holes:false,dep:'1.5',nf:'ac'};
 const opts=(el,arr,keep)=>{el.innerHTML=arr.map(([v,t])=>`<option value="${v}">${tr(t)}</option>`).join('');if(arr.some(a=>a[0]===keep))el.value=keep};
 opts($('dealer'),[...'0123456789'].map(d=>[d,'T'+d]),'1');
 const val=i=>$(i).type==='checkbox'?$(i).checked:$(i).value;
 let fpref='ua';
 // коди в REG ідуть за роками: 2004, 2013, 2021, 2021; онлайн-коди видають з грудня 2022
-const codes=(t,i)=>REG[i][2].split(' ').slice(0,t.old?1:4); // на старих знаках лише коди 2004 року
+const codes=(t,i)=>t.sr?(t.sr[i]||'').split(' ').filter(Boolean):REG[i][2].split(' ').slice(0,t.old?1:4); // на старих знаках лише коди 2004 року
 const serOk=(t,ser)=>{ // нові коди мотоциклів і мопедів бувають лише з новими серіями
   const r=REG[$('region').value],late=!r[1]||r[2].split(' ').indexOf($('code').value)>1;
   return t.re.test(ser)&&!(t.nw&&late&&!t.nw.test(ser))};
 function sync(want={}){
   opts($('type'),groupsOf($('veh').value).flatMap(g=>g[1]).map(k=>[k,T[k].name]),want.type??$('type').value);showType();
   const t=T[$('type').value];
-  opts($('region'),REG.map((r,i)=>[String(i),r[0]]).filter(([i])=>!(t.numReg||t.old)||REG[i][1]),want.region??$('region').value);showRegion();
+  opts($('region'),REG.map((r,i)=>[String(i),r[0]]).filter(([i])=>t.sr?t.sr[i]:!(t.numReg||t.old)||REG[i][1]),want.region??$('region').value);showRegion();
   opts($('code'),codes(t,$('region').value).map(c=>[c,c]),want.code??$('code').value);
   if(t.list)opts($('serSel'),t.list.map(c=>[c,c]),want.serSel??$('serSel').value);
   document.querySelectorAll('[data-f]').forEach(e=>e.hidden=!t.f.includes(e.dataset.f));
@@ -418,7 +495,9 @@ function sync(want={}){
   if(t.f.includes('sym'))opts($('sym'),t.sy,want.sym??$('sym').value);
   if(t.f.includes('sym')&&['ua','oldua'].includes($('sym').value))$('region').parentElement.hidden=true;
   $('feH').hidden=!(t.f.includes('text')&&$('font').value==='fe');
-  const n=t.n||4;$('num').maxLength=n;$('numL').textContent=tr(n===3?'Порядковий номер (3 цифри)':'Цифри (4)');
+  const n=t.n||4;$('num').maxLength=n;$('numL').textContent=tr(n===3?'Порядковий номер (3 цифри)':n===5?'Цифри (5)':'Цифри (4)');
+  if($('num').value.length===n-1&&n===5&&!want.num)$('num').value='0'+$('num').value;
+  if($('num').value.length===5&&n===4)$('num').value=$('num').value.slice(1);
   if($('num').value.length>n)$('num').value=$('num').value.slice(0,n);
   if($('num').value.length===3&&n===4&&!want.num)$('num').value='0'+$('num').value;
   const s=$('series').value;
@@ -426,11 +505,12 @@ function sync(want={}){
   $('serH').textContent=t.h?tr(t.h):tr('Літери')+' '+[...S].join(' ');
 }
 function read(){
-  const t=T[$('type').value],d={num:$('num').value,code:$('code').value,country:$('country').value,dk:$('dk').value,svc:$('svc').value,sym:t.f.includes('sym')?$('sym').value:'',im:$('font').value==='im',fe:$('font').value==='fe',mil:norm($('mil').value),text:norm($('text').value).trim()},e={};
+  const t=T[$('type').value],d={num:$('num').value,code:norm($('code').value),let:norm($('let').value),country:$('country').value,dk:$('dk').value,svc:$('svc').value,sym:t.f.includes('sym')?$('sym').value:'',im:$('font').value==='im',fe:$('font').value==='fe',mil:norm($('mil').value),text:norm($('text').value).trim()},e={};
   d.ser=t.list?$('serSel').value:norm($('series').value);
   d.pre=t.f.includes('dealer')?'T'+$('dealer').value:REG[$('region').value][1];
   const has=x=>t.f.includes(x),n=t.n||4;
-  if(has('num')&&!new RegExp(`^\\d{${n}}$`).test(d.num))e.num=tr('Введіть # цифри.').replace('#',n);
+  if(has('num')&&!new RegExp(`^\\d{${n}}$`).test(d.num))e.num=tr(n===5?'Введіть 5 цифр.':'Введіть # цифри.').replace('#',n);
+  if(has('let')&&(d.let.length!==1||![...t.lt].some(c=>norm(c)===d.let)))e.let=tr('Літера серії: одна з')+' '+[...t.lt].join(' ')+'.';
   else if(has('num')&&!+d.num)e.num=tr('Номерів із самих нулів не видають.');
   if(has('country')){
     if(!/^[0-3]\d\d$/.test(d.country)||!+d.country)e.country=tr('Код представництва: три цифри, від 001 до 399.');
@@ -441,7 +521,7 @@ function read(){
   else if(has('series')&&!t.re.test(d.ser))e.series=t.h?tr('Такої серії для цього типу немає.')+' '+tr(t.h)+'.':tr('Серія: дві літери з')+' '+[...S].join(' ')+'.';
   if(has('mil')&&!/^([ABEKHPCTIMOX]\d|Г2)$/.test(d.mil))e.mil=tr('Військова серія: літера А, В, Е, К, Н, Р, С, Т, І, М, О або Х і цифра, наприклад А9, або Г2.');
   if(has('text')&&(!d.text||[...d.text].some(c=>c!==' '&&!FN.V[c])))e.text=tr('Напис: від 1 до 8 літер або цифр.');
-  for(const i of['num','country','series','mil','text'])$(i).classList.toggle('bad',!!e[i]);
+  for(const i of['num','let','country','series','mil','text'])$(i).classList.toggle('bad',!!e[i]);
   $('err').textContent=Object.values(e).join(' ');
   return{t,d,ok:!Object.keys(e).length};
 }
@@ -518,14 +598,16 @@ const PG={
 function glyph(c,ch,cx,y,h,f,fe){
   if(fe&&FE[ch]){const[w,p]=FE[ch],s=h/70;c.save();c.translate(cx-w*s/2,y);c.scale(s,s);c.fill(p,'evenodd');c.restore();return}
   if(fe)f='V'; // літер, яких немає у FE-Schrift
-  const g=FN[f][ch]||FN.L[ch],[H,tl,td]=FH[f],t=/\d/.test(ch)?td:tl;if(!g)return;
-  const s=h/H,w=g[0],dn=(f==='M'||f==='V'||f==='N')&&'ЦЩДQ'.includes(ch),up=ch==='Ґ',b=H*(dn||up?1.06:1);
+  const[H,tl,td]=FH[f],t=/\d/.test(ch)?td:tl;
+  if(ch==='|'||ch==='-'){const s=h/H,a=ch==='|'?3.4:FN[f]['-'][0]*s,b=ch==='|'?h:t*.82*s;c.fillRect(cx-a/2,ch==='|'?y:y+h*.5-b/2,a,b);return} // риска біля UA, дефіс
+  const g=FN[f][ch]||FN.L[ch];if(!g)return;const own=g[2],F=FAM[f]||f;
+  const s=h/H,w=g[0],dn=(F==='M'||F==='V'||f==='N'||f==='b')&&'ЦЩДQ'.includes(ch),up=ch==='Ґ',b=H*(dn||up?1.06:1);
   c.save();c.translate(cx-w*s/2,y-(up?H*.06*s:0));c.scale(s,s);
   const poly=ps=>{for(const p of ps){c.beginPath();for(const q of p)c.lineTo(...q);c.fill()}};
-  if(ch==='1'){const r=f==='V'?w*.87:w;poly([[[r-t*1.12,0],[r,0],[r,H],[r-t,H],[r-t,H*.185],[w*.24,H*.385],[0,H*.27]]]);if(f==='V')c.fillRect(w*.3,H-9.5,w*.7,9.5)}
+  if(ch==='1'&&!own){const r=f==='V'?w*.87:w;poly([[[r-t*1.12,0],[r,0],[r,H],[r-t,H],[r-t,H*.185],[w*.24,H*.385],[0,H*.27]]]);if(f==='V')c.fillRect(w*.3,H-9.5,w*.7,9.5)}
   else{c.beginPath();c.rect(0,0,w,b+(ch==='Q'&&!dn?H*.07:0));c.clip();
     const p=new Path2D();p.addPath(new Path2D(g[1]??FN.L[ch][1]),new DOMMatrix([(w-t)/100,0,0,(b-t)/100,t/2,t/2]));c.lineWidth=t;c.miterLimit=20;c.stroke(p);
-    if(PG[ch])poly(PG[ch](w,b,t,f));
+    if(PG[ch]&&!own)poly(PG[ch](w,b,t,F));
     if(f==='V'&&(ch==='0'||ch==='З')){c.globalCompositeOperation='destination-out';c.lineWidth=2.6;c.stroke(new Path2D(`M${w*.6} ${H*.3}L${w*1.1} ${H*.14}`))}}
   c.restore();
 }
@@ -557,6 +639,11 @@ function relief(m,w,h,sx,sy){
   return o}
 const sig=r=>Math.sqrt(((2*r+1)**2-1)/4);
 
+function shape(c,t,k,r){ // контур знака з відступом k; у причепів і тракторів зрізані кути
+  const[w,h]=t.size;if(!t.cut)return rr(c,k,k,w-2*k,h-2*k,r);
+  const[y,x]=t.cut,l=Math.hypot(x,h-y),e=k*l/(h-y),X=v=>v<=y?k:Math.max(k,(v-y)*x/(h-y)+e); // e: зсув похилої сторони по горизонталі
+  const yk2=y+(k-e)*(h-y)/x,b=h-k,P=[[w/2,k],[w-k,k],[w-k,yk2],[w-X(b),b],[X(b),b],[k,yk2],[k,k]];
+  c.beginPath();c.moveTo(...P[0]);for(let i=1;i<7;i++)c.arcTo(...P[i],...P[(i+1)%7],r);c.closePath()}
 function render({t,d},o){
   const [mw,mh]=t.size;let w=Math.round(mw*2*o.scale),h=Math.round(mh*2*o.scale);
   if(o.pot){const p=v=>2**Math.round(Math.log2(v));w=p(w);h=p(h)}
@@ -571,7 +658,7 @@ function render({t,d},o){
   // diffuse
   const D=mk(w,h),c=D.getContext('2d',{willReadFrequently:true});c.save();c.scale(sx,sy);
   if(!o.alpha){c.fillStyle=t.bg;c.fillRect(0,0,mw,mh)}
-  c.fillStyle=t.bg;rr(c,0,0,mw,mh,rad);c.fill();
+  c.fillStyle=t.bg;shape(c,t,0,rad);c.fill();
   if(t.old&&d.sym==='oldflag'){c.fillStyle=OB;c.fillRect(20,19.5,49,15.3);c.fillStyle=OY;c.fillRect(20,34.8,49,15.3)}
   else if(t.old){c.save();rr(c,ins+bw/2,ins+bw/2,mw-2*ins-bw,mh-2*ins-bw,fRad);c.clip();
     const[ow,os,tx,ty,th,ux,uy]=t.ob||[46,58,26,32,32,0,0];/* ширина, поділ, герб x y h, зсув UA */c.fillStyle=OB;c.fillRect(0,0,ow,os);c.fillStyle=OY;c.fillRect(0,os,ow,mh);trident(c,tx,ty,th);c.translate(ux,uy);
@@ -584,8 +671,9 @@ function render({t,d},o){
       else{c.fillStyle=FB;c.fillRect(fx,fy,fw,fh/2);c.fillStyle=FY;c.fillRect(fx,fy+fh/2,fw,fh/2)}
       if(uh){c.fillStyle=c.strokeStyle='#fff';glyph(c,'U',ux-uh*.41,uy,uh,'L');glyph(c,'A',ux+uh*.41,uy,uh,'L')}}
     c.restore()}
-  const frame=g=>{g.lineWidth=bw;rr(g,ins+bw/2,ins+bw/2,mw-2*ins-bw,mh-2*ins-bw,fRad);g.stroke()};
-  c.strokeStyle=t.fg;frame(c);
+  const frame=g=>{g.lineWidth=bw;shape(g,t,ins+bw/2,fRad);g.stroke()};
+  c.strokeStyle=t.fg;if(!t.rim)frame(c); // rim: бортик лише штампований, без фарби
+  if(t.fl){const[x,y,a,b]=t.fl;c.fillStyle=OB;c.fillRect(x,y,a,b/2);c.fillStyle=OY;c.fillRect(x,y+b/2,a,b/2)}
   const em=t.em?.(d);if(em&&EMB[em[0]].naturalWidth){const[k,x,y,s]=em;c.imageSmoothingQuality='high';c.drawImage(EMB[k],x-s/2,y-s/2,s,s)}
   c.restore();
   const fc=mk(w,h),fx=fc.getContext('2d'),im=fx.createImageData(w,h),rgb=[1,3,5].map(i=>parseInt(t.fg.slice(i,i+2),16));
@@ -667,7 +755,7 @@ const pick=a=>a[Math.random()*a.length|0],dig=n=>String(1+Math.random()*(10**n-1
 $('rnd').onclick=()=>{
   const t=T[$('type').value],i=pick([...$('region').options]).value,s=[...S];
   $('region').value=i;sync({region:i,code:pick(codes(t,i)),num:1,...(t.list?{serSel:pick(t.list)}:{})});
-  $('num').value=dig(t.n||4);do $('series').value=pick([...t.first])+pick(s);while(!serOk(t,$('series').value));
+  $('num').value=dig(t.n||4);$('let').value=pick([...(t.lt||LT)]);do $('series').value=pick([...t.first])+pick(s);while(!serOk(t,$('series').value));
   if(t.f.includes('svc'))$('svc').value=pick([...'EBGCS']);
   $('dealer').value=pick([...'0123456789']);do $('country').value=String(2+Math.random()*97|0).padStart(3,'0');while($('country').value==='016');
   $('mil').value=pick([...'ABEKHPCT'])+pick([...'123456789']);$('text').value=pick(['КОЗАК','МАВКА','ЛЬВІВ','ҐАЗДА','ШТОРМ','TURBO','ЧУМАК','ЇЖАК']);go()};
@@ -675,7 +763,7 @@ $('reset').onclick=()=>{$('agree').checked=false;load(DEF)};
 
 const blob=c=>new Promise((y,n)=>c.toBlob(b=>b?y(b):n(new Error('PNG')),'image/png'));
 const save=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2e4)};
-const TR={'Б':'B','Г':'H','Ґ':'G','Д':'D','Є':'YE','Ж':'ZH','З':'Z','И':'Y','Й':'Y','Ї':'YI','Л':'L','П':'P','У':'U','Ф':'F','Ц':'TS','Ч':'CH','Ш':'SH','Щ':'SHCH','Ь':'','Ю':'YU','Я':'YA',' ':'_'};
+const TR={'Б':'B','Г':'H','Ґ':'G','Д':'D','Є':'YE','Ж':'ZH','З':'Z','И':'Y','Й':'Y','Ї':'YI','Л':'L','П':'P','У':'U','Ф':'F','Ц':'TS','Ч':'CH','Ш':'SH','Щ':'SHCH','Ь':'','Э':'E','|':'','Ю':'YU','Я':'YA',' ':'_'};
 const fname=()=>'UA_'+$('type').value+'_'+[...cur.t.lay(cur.d).map(l=>l[0]).join('')].map(c=>TR[c]??c).join('')+(cur.d.fe?'_FE':'');
 const CT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
 function zip(files){ // ZIP без стиснення: PNG уже стиснутий
@@ -722,7 +810,7 @@ $('zip').onclick=()=>out(true);$('png').onclick=()=>out(false);
 const thumbs={};
 function thumb(k){ // зразок номера цього типу, один раз
   if(thumbs[k])return thumbs[k];
-  const t=T[k],[mw,mh]=t.size,d={num:t.n?'123':'1234',code:'AA',country:'014',dk:'CD',svc:'E',sym:t.sy?t.sy[0][0]:'',ser:t.list?(t.list.includes('AD')?'AD':t.list[0]):t.sd||'AB',pre:t.f.includes('dealer')?'T1':REG[0][1],mil:norm('A9'),text:norm('КОЗАК')};
+  const t=T[k],[mw,mh]=t.size,d={num:'12345'.slice(0,t.n||4),code:t.sr?norm(t.sr[0].slice(0,2)):'AA',let:'A',country:'014',dk:'CD',svc:'E',sym:t.sy?t.sy[0][0]:'',ser:t.list?(t.list.includes('AD')?'AD':t.list[0]):t.sd||'AB',pre:t.f.includes('dealer')?'T1':REG[0][1],mil:norm('A9'),text:norm('КОЗАК')};
   let s=render({t,d},{scale:mw>400?.9:1.2,pot:false,alpha:true,holes:false}).D;const W2=Math.round(Math.min(112,44*mw/mh)*2);
   while(s.width>W2){const w=Math.max(W2,Math.ceil(s.width/2)),n=mk(w,Math.round(w*mh/mw)),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,n.width,n.height);s=n}
   return thumbs[k]=s;
@@ -736,7 +824,7 @@ document.documentElement.style.setProperty('--arms',`url(${ARMS})`);
 function showRegion(){const s=$('region');$('rbtn').querySelector('.arm').outerHTML=arm(s.value);$('rname').textContent=s.selectedOptions[0].text}
 function showType(){
   const k=$('type').value,b=$('tbtn'),g=GROUPS.find(g=>g[1].includes(k))[0],draw=()=>{if($('type').value===k)copy(thumb(k),b.querySelector('canvas'))};
-  $('tname').textContent=/^(Іменні|Старі|Транзитні|Дипломатичні|З євро)/.test(g)&&k!=='dipsq'?tr(g.split(',')[0])+': '+tr(T[k].name).replace(/^.(?![A-Z])/,c=>c.toLowerCase()):tr(T[k].name);
+  $('tname').textContent=/^(Іменні|Старі|Транзитні|Дипломатичні|З євро|Україна|СРСР)/.test(g)&&k!=='dipsq'?tr(/^[УС][кР]/.test(g)?g:g.split(',')[0])+': '+tr(T[k].name).replace(/^.(?![A-Z])/,c=>c.toLowerCase()):tr(T[k].name);
   T[k].em?ready.then(draw):draw();
 }
 function combo(b,L,fill,sel){ // кнопка b відкриває список L; справжнє значення живе у прихованому select
