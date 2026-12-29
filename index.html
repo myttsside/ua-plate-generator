@@ -147,7 +147,7 @@ section>label:not(.c)+label:not(.c),section>.c+label:not(.c){margin-top:12px}
     <label class="c"><input type="checkbox" id="hmap"><span>Додати карту висот у ZIP<small>Файл Plate_H</small></span></label>
     <label class="c"><input type="checkbox" id="pot"><span>Розміри степеня двійки<small>Зображення розтягується, наприклад до 2048×512. UV має займати всю текстуру.</small></span></label>
     <label class="c"><input type="checkbox" id="alpha" checked><span>Прозорі кути</span></label>
-    <label class="c"><input type="checkbox" id="holes"><span>Отвори під кріплення</span></label>
+    <label class="c"><input type="checkbox" id="holes"><span>Отвори під кріплення<small id="holesN" hidden>На кресленні стандарту для цього знака отворів немає</small></span></label>
     <label>Бруд <output id="dirtO" for="dirt"></output><input type="range" id="dirt" min="0" max="100" step="5" value="0"></label>
     <label id="rustL">Іржа <output id="rustO" for="rust"></output><input type="range" id="rust" min="0" max="100" step="5" value="0"><small>Є лише на старих сталевих знаках, до 1995 року</small></label>
     <input type="hidden" id="seed" value="1"><button type="button" id="spots" hidden>Інший малюнок плям</button>
@@ -224,6 +224,7 @@ const EN={"Контакти":"Contacts","Формат файлів":"File format
 "Зображення розтягується, наприклад до 2048×512. UV має займати всю текстуру.":"The image is stretched, for example to 2048×512. The UV must cover the whole texture.",
 "Прозорі кути":"Transparent corners",
 "Отвори під кріплення":"Mounting holes",
+"На кресленні стандарту для цього знака отворів немає":"The standard drawing of this plate has no holes",
 "Бруд":"Dirt",
 "Іржа":"Rust",
 "Є лише на старих сталевих знаках, до 1995 року":"Only on old steel plates, before 1995",
@@ -406,7 +407,8 @@ const SR=Object.entries({
  s59:'КИ ХТ|КХ|КР ЦС|ВИ|ВН|ДН ДП|ДО ДЦ СЛ|ЖИ|ЗА|ЗП ЗР|ИФ СЯ|КД|ВГ ЛУ|ЛВ ДР|НИ|ОД ОЕ|ПО|РВ|СУ|ТЕ|ХА ХК|ХО|ХМ|ЧК|ЧН|ЧВ',
  s46:'УЧ УШ УЭ УЮ ЩА ЩБ ЯЮ ЯЯ|ФН ФО ФП ФР ЩС|КМ КЯ ЦЛ ЦР ЦС ЦЧ|ЖЮ УА УЦ ЩК ЩЦ|ПТ УВ ЩШ|УИ ЧУ ЧЯ ГЩ УК ФЩ ХЯ ЧГ ЩО ЩЮ|ПУ ПФ ПЮ УУ УФ УХ УЩ ХХ ЧЕ ЧУ ЧФ ЩЕ ЩЖ ЩЗ ЩИ ЩХ ЩР|ПЯ УМ УН ЩЯ|УЛ ЩР ЯХ|ЖГ УО УП ЩТ ЩУ|ТЦ ФУ|ТФ ФА ФБ ХЭ|УБ УГ УД УЕ ЩД ЩЛ ЩМ|ФВ ЩВ ЩГ ТХ УЯ УЖ УЗ|ФД ФЕ ЩП|ФЖ ЧД ЧС ЧТ ФГ ФЗ ФИ УР ЩФ|ТУ ФК ФЛ ХЩ|ТЮ ФМ ЩН|ФС ФТ ЩЧ|ТЧ ФФ|ФХ ЧП ЧР ЧХ ФЦ ФЧ ХО|ТЭ ФШ ЩЩ|УС УТ ЩЭ ЯШ|ОЩ ТТ ТЯ|ФЭ ФЮ ЦН|ТЯ ФЯ'}).reduce((o,[k,v])=>(o[k]=v.split('|'),o),{});
 const LT='АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ',YS='#f3c30c',BS9='#151416',WS='#eceded';
-const oc={veh:'car',rnd:1.9,size:[520,112],bg:W,fg:K,band:null,ins:.6,bw:3.4,fr:8},oq={...oc,size:[288,228]},om={...oc,veh:'moto',size:[220,174]};
+const HM=[[110,15],[25,95],[195,95]],HQ=[[144,16],[34,116],[254,116]];
+const oc={veh:'car',rnd:1.9,size:[520,112],bg:W,fg:K,band:null,ins:.6,bw:3.4,fr:8},oq={...oc,size:[288,228],hl:HQ},om={...oc,hl:HM,veh:'moto',size:[220,174]};
 const kc=.763,sm=(l,k=kc)=>l.map(([s,x,y,h,f])=>[s,x.map(v=>v*k),y*k,h*k,f]); // мотоциклетний знак: той самий рисунок, цифри 58 мм замість 76
 const N4=[56.7,115,175,234.7],pv=d=>[[d.let,[57.8],35,58,'Z'],[d.num,[126,185,245.6,300],17.6,76,'Z'],[d.code,[377,454.5],17.6,76,'Z']];
 const gv=d=>[[d.num,[56,115.5,177,238],17.6,76,'Z'],[d.code+d.let,[326,395,460.6],17.6,76,'Z']];
@@ -425,20 +427,20 @@ const T={
  u92g:{...oc,name:'Державний, без прапора',...u92,f:fl,lay:gv},
  u92q:{...oq,name:'Державний, дворядний',...u92,f:fl,lay:gq},
  u92p:{...oq,ins:3.4,bw:3.6,cut:[101,62],steel:1,name:'Причіп',sr:SR.p92,f:fr,lay:pq},
- u92t:{...oq,size:[288,206],cut:[112,69],steel:1,name:'Трактор',sr:SR.t92,f:fr,lay:d=>[[d.num,N4,22,76,'Z'],[d.code,[112,175],127,57,'Z']]},
+ u92t:{...oq,hl:[[22,22],[266,22],[144,186]],size:[288,206],cut:[112,69],steel:1,name:'Трактор',sr:SR.t92,f:fr,lay:d=>[[d.num,N4,22,76,'Z'],[d.code,[112,175],127,57,'Z']]},
  s80:{...oc,name:'Приватний',...s80,f:fl,lay:pv},
  s80g:{...oc,name:'Державний',...s80,f:fl,lay:gv},
  s80q:{...oq,name:'Державний, дворядний',...s80,f:fl,lay:gq},
  s80p:{...oq,ins:3.4,bw:3.6,cut:[101,62],steel:1,name:'Причіп',sr:SR.p80,f:fr,lay:pq},
- s59:{...bk,size:[470,112],name:'Передній',...s59,f:fl,lay:d=>[[ds(d.num),[51,105,147.5,190,244],19,76,'B'],[d.code+d.let,[307,364,421],50,42,'b']]},
- s59q:{...bk,size:[290,168],name:'Задній',...s59,f:fl,lay:d=>[[ds(d.num),[47,102,145,188,243],15,76,'B'],[d.code+d.let,[87,144,202],104,42,'b']]},
- s59p:{...bk,size:[290,170],name:'Причіп',sr:SR.s59,f:fr,lay:d=>[[ds(d.num),[47,102,145,188,243],16,76,'B'],[d.code,[38,88],106,43,'b'],[norm('ПРИЦЕП'),[138.5,164,188,213,237,261],122,27,'p']]},
+ s59:{...bk,hl:[[147.5,40],[327.5,40]],size:[470,112],name:'Передній',...s59,f:fl,lay:d=>[[ds(d.num),[51,105,147.5,190,244],19,76,'B'],[d.code+d.let,[307,364,421],50,42,'b']]},
+ s59q:{...bk,hl:[[145,30],[35,129],[255,129]],size:[290,168],name:'Задній',...s59,f:fl,lay:d=>[[ds(d.num),[47,102,145,188,243],15,76,'B'],[d.code+d.let,[87,144,202],104,42,'b']]},
+ s59p:{...bk,hl:[[145,30],[35,102],[255,102]],size:[290,170],name:'Причіп',sr:SR.s59,f:fr,lay:d=>[[ds(d.num),[47,102,145,188,243],16,76,'B'],[d.code,[38,88],106,43,'b'],[norm('ПРИЦЕП'),[138.5,164,188,213,237,261],122,27,'p']]},
  s46:{...ye,size:[400,115],name:'Передній',sr:SR.s46,f:fr,lay:d=>[[d.code,[53,107.5],17,45,'j'],[ds(d.num),[174,224,265,309,359],17,80,'J']]},
  s46q:{...ye,size:[280,175],name:'Задній',sr:SR.s46,f:fr,lay:d=>[[d.code,[109,170],18,46,'j'],[ds(d.num),[43.6,97.5,142,187,239],77,80,'J']]},
  m95:{...om,rnd:1.4,ins:3.4,bw:3.4,name:'Звичайний',sr:SR.u95,lt:'АВЕІКМНОРСТХ',f:fl,lay:d=>[[d.num,[50,86,138,174],19,58,'Z'],[d.code+d.let,[60,111,162],99.5,58,'Z']]},
  m92:{...om,name:'Звичайний',...u92,f:fl,lay:d=>sm(gq(d))},
  m80:{...om,name:'Звичайний',...s80,f:fl,lay:d=>sm(gq(d))},
- m59:{...bk,veh:'moto',size:[210,132],ins:3.6,bw:3.4,name:'Звичайний',...s59,f:fl,lay:d=>[[ds(d.num),[33.6,75.6,107,138,180],11.5,58,'B'],[d.code+d.let,[54,105.5,158],76,42,'b']]},
+ m59:{...bk,hl:[[107,19],[21,97],[189,97]],veh:'moto',size:[210,132],ins:3.6,bw:3.4,name:'Звичайний',...s59,f:fl,lay:d=>[[ds(d.num),[33.6,75.6,107,138,180],11.5,58,'B'],[d.code+d.let,[54,105.5,158],76,42,'b']]},
  m46:{...ye,veh:'moto',size:[210,132],ins:3.6,bw:3.4,name:'Звичайний',sr:SR.s46,f:fr,lay:d=>[[d.code,[81.6,130],18,40,'j'],[ds(d.num),[35,71,105,137,176],65.6,46.5,'J']]},
  std:{...car,de:1,name:'Звичайний',bg:W,fg:K,f:cSer,re:reC,h:'Для причепів серія починається з X, F або C, наприклад XF',lay:std},
  old:{...car,name:'Звичайний',bg:W,fg:K,f:cSer,band:null,ins:1.2,bw:4.2,fr:8.5,old:1,lay:d=>[[d.code,[82.7,139.8],21,70,'O'],[d.num,[206,252,298,344.5],21,70,'O'],[d.ser,[411,467.5],21,70,'O']]},
@@ -468,7 +470,7 @@ const T={
  mev:{...moto,name:'Електромотоцикл',bg:W,fg:GR,f:cSer,re:/^[RS][A-PR-VX-Z]$/,sd:'SA',first:'RS',h:'Перша літера R або S',lay:mot3},
  mtemp:{...moto,name:'Разові поїздки',bg:R,fg:W,f:['region','num','series'],numReg:1,lay:tm3},
  mdeal:{...moto,name:'Від автосалону',bg:R,fg:W,f:['dealer','num','series'],lay:tm3},
- mmil:{...moto,ins:.9,bw:4.6,name:'Збройні Сили України',band:null,bg:BK,fg:W,f:['num','mil'],lay:d=>[[d.num,[45.4,86.8,129,174.4],23,58,'M'],[d.mil,[89,136.5],100.5,58,'M']]},
+ mmil:{...moto,hl:HM,ins:.9,bw:4.6,name:'Збройні Сили України',band:null,bg:BK,fg:W,f:['num','mil'],lay:d=>[[d.num,[45.4,86.8,129,174.4],23,58,'M'],[d.mil,[89,136.5],100.5,58,'M']]},
  pstd:{...mop,name:'Звичайний',bg:W,fg:K,f:cSer,re:new RegExp(`^(${A}|[DG][A-PR-VX-Z]|O[DFGJLNQRSUY])$`),sd:'DA',nw:/^([DG]|O[DFGJLNQRSUY])/,first:'DG',h:'Нові серії починаються з D, G або O',lay:d=>mop2(d.code+d.ser,d)},
  pev:{...mop,name:'Електромопед',bg:W,fg:GR,f:cSer,re:/^(N[A-PR-UXY]|V[A-PR-VX-Z]|F[ABCDEHIKMOPT]|H[DFGJLNQRSUY]|[KM][DFGJLNQRSUY])$/,sd:'VA',first:'NV',h:'Перша літера N, V, F, H, K або M',lay:d=>mop2(d.code+d.ser,d)},
  ptemp:{...mop,name:'Разові поїздки',bg:R,fg:W,f:['region','num','series'],numReg:1,lay:d=>mop2(d.pre+d.ser,d)},
@@ -508,7 +510,7 @@ function sync(want={}){
   $('font').parentElement.hidden=!t.de; // німецький лише там, де de:1
   if(t.f.includes('sym'))opts($('sym'),t.sy,want.sym??$('sym').value);
   if(t.f.includes('sym')&&['ua','oldua'].includes($('sym').value))$('region').parentElement.hidden=true;
-  $('rustL').hidden=!t.steel;
+  $('rustL').hidden=!t.steel;$('holesN').hidden=!($('holes').disabled=!holesOf(t).length);
   $('feH').hidden=!(t.f.includes('text')&&$('font').value==='fe');
   const n=t.n||4;$('num').maxLength=n;$('numL').textContent=tr(n===3?'Порядковий номер (3 цифри)':n===5?'Цифри (5)':'Цифри (4)');
   if($('num').value.length===n-1&&n===5&&!want.num)$('num').value='0'+$('num').value;
@@ -669,6 +671,9 @@ const fbm=(n,x,y,k)=>{let s=0,a=.5,t=0;for(let i=0;i<k;i++){s+=a*n(x+i*17.3,y+i*
 const cl=v=>v<0?0:v>1?1:v,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
 /* Усе рахується в міліметрах, тому малюнок однаковий у перегляді й у файлі будь-якого масштабу.
    up: опуклі місця 0–1, c: полотно diffuse, H: висота. Малюнок залежить від самого номера і від o.seed */
+/* Отвори під кріплення, центр у мм, діаметр 7. ДСТУ 3650:2012: 520 × 112 — 2 отвори через 480, 220 × 174 — 2 через 170.
+   hl у типі: креслення ГОСТ 3207-65, ГОСТ 3207-77 і ДСТУ для решти. Порожній список: на кресленні стандарту отворів немає */
+const holesOf=t=>t.hl||({520:[[20,56],[500,56]],220:[[25,87],[195,87]]})[t.size[0]]||[];
 function wear(t,key,o,up,c,H,w,h,sx,sy){
   const A=o.dirt||0,B=t.steel?o.rust||0:0;if(!A&&!B)return;
   const[mw,mh]=t.size,sd=hash(key+'#'+(o.seed||1)),n1=noise(sd),n2=noise(sd^0x5bd1e995),n3=noise(sd^0x1b873593),dark=parseInt(t.bg.slice(1,3),16)<90?1:0,MM=(1-BASE)/1.5; // MM: 1 мм товщини в одиницях H
@@ -678,11 +683,11 @@ function wear(t,key,o,up,c,H,w,h,sx,sy){
   const bare=B?new Float32Array(w*h):null;
   if(B){ /* За фото справжніх знаків: фарба відлітає гострими лусочками, купками біля країв і отворів; під нею темно-коричневий метал,
             навколо жовтуваті плями. Світла фарба на опуклих місцях стирається до рудого, при сильній іржі край береться кіркою */
-    const g=rng(sd^99),R=Float32Array.from({length:65536},g),hx=mw>400?20:mw>200?25:14,run=new Float32Array(w),dec=Math.exp(-1/(9*sy)),cut=t.cut;
+    const g=rng(sd^99),R=Float32Array.from({length:65536},g),hs=holesOf(t),run=new Float32Array(w),dec=Math.exp(-1/(9*sy)),cut=t.cut;
     const flake=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y);let d=9,v=0;for(let b=Y-1;b<=Y+1;b++)for(let a=X-1;a<=X+1;a++){const i=(b&255)<<8|a&255,u=a+R[i]-x,z=b+R[i+7919&65535]-y,q=u*u+z*z;if(q<d){d=q;v=R[i+30011&65535]}}return v};
     for(let y=0;y<h;y++){const Y=(y+.5)/sy;for(let x=0;x<w;x++){const i=y*w+x,j=i*4;if(!p[j+3])continue;const X=(x+.5)/sx,U=up[i],L=(p[j]*.3+p[j+1]*.6+p[j+2]*.1)/255;
       let e=Math.min(X,mw-X,Y,mh-Y);if(cut&&Y>cut[0]){const k=(mh-cut[0])/Math.hypot(cut[1],mh-cut[0]);e=Math.min(e,(Math.min(X,mw-X)-(Y-cut[0])*cut[1]/(mh-cut[0]))*k)}
-      const bolt=Math.min(Math.hypot(X-hx,Y-mh/2),Math.hypot(X-mw+hx,Y-mh/2)),gr=n2(X/.3,Y/.3),fine=fbm(n3,X/1.6,Y/1.6,3);
+      let bolt=99;for(const q of hs)bolt=Math.min(bolt,Math.hypot(X-q[0],Y-q[1]));const gr=n2(X/.3,Y/.3),fine=fbm(n3,X/1.6,Y/1.6,3);
       const big=fbm(n1,X/30,Y/20,3),mid=fbm(n2,X/7,Y/5,3);
       const zone=(big-.5)*(1.6-.7*dark)+(mid-.5)*(1.2-.4*dark)+(.34+.3*B*B)*Math.exp(-Math.max(e,0)/(3+4*B*dark))+.42*Math.exp(-bolt/4.5)+.08*Y/mh-.12*dark*B*(1-U); // де знак узагалі слабкий
       const z=zone-(.62-.62*B),wx=X+1.1*(n1(X/1.1,Y/1.1)-.5),wy=Y+1.1*(n1(X/1.1+40,Y/1.1)-.5);
@@ -761,14 +766,14 @@ function render({t,d},o){
   // висота: символи й рамка витиснуті назовні
   const f=mk(w,h),g=f.getContext('2d',{willReadFrequently:true});g.scale(sx,sy);frame(g);
   let fr=alphaOf(f,w,h);for(let i=0;i<fr.length;i++)fr[i]=Math.max(fr[i],mask[i]);const up=o.dirt||o.rust?Float32Array.from(fr):null;fr=relief(fr,w,h,sx,sy);
-  let hole=null;
-  if(o.holes){const z=mk(w,h),zc=z.getContext('2d',{willReadFrequently:true});zc.scale(sx,sy);const hy=mh/2,hr=3;
-    for(const X of[mw>400?20:mw>200?25:14,mw-(mw>400?20:mw>200?25:14)]){zc.beginPath();zc.arc(X,hy,hr,0,7);zc.fill()}
-    hole=z;const a=alphaOf(z,w,h);for(let i=0;i<fr.length;i++)fr[i]*=1-a[i];
+  const hs=o.holes?holesOf(t):[];let z=null,za=null;
+  if(hs.length){z=mk(w,h);const zc=z.getContext('2d',{willReadFrequently:true});zc.scale(sx,sy);for(const[X,Y]of hs){zc.beginPath();zc.arc(X,Y,3.5,0,7);zc.fill()}
+    za=alphaOf(z,w,h);for(let i=0;i<fr.length;i++)fr[i]*=1-za[i]}
+  const H=blur(fr,w,h,Math.round(.12*sx),Math.round(.12*sy));
+  if(up){wear(t,lines.map(l=>l[0]).join('/'),o,up,c,H,w,h,sx,sy);if(z)for(let i=0;i<H.length;i++)H[i]*=1-za[i]}
+  if(z){ // вирізаємо після бруду, щоб він не потрапляв у сам отвір
     c.globalCompositeOperation='destination-out';c.drawImage(z,0,0);c.globalCompositeOperation='source-over';
     if(!o.alpha){c.globalCompositeOperation='destination-over';c.fillStyle='#050505';c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over'}}
-  const H=blur(fr,w,h,Math.round(.12*sx),Math.round(.12*sy));
-  if(up)wear(t,lines.map(l=>l[0]).join('/'),o,up,c,H,w,h,sx,sy);
   return{w,h,D,H,sx,sy};
 }
 /* Малий герб України: щит і тризуб без спрощень, контур 165 × 230.5 */
