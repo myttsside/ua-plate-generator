@@ -90,6 +90,24 @@ section>label:not(.c)+label:not(.c),section>.c+label:not(.c){margin-top:12px}
 .soc a{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 10px;border-radius:7px;font-weight:700;text-decoration:none}
 .soc a:hover{text-decoration:underline;text-underline-offset:4px}
 .soc svg{width:26px;height:26px;fill:currentColor;flex:none}
+#helpB{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;background:var(--deep);border:0;border-radius:8px;color:#fff}
+#helpB svg,#helpX svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#help{position:fixed;inset:0 0 0 auto;width:min(500px,100%);height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--box);color:var(--ink);box-shadow:-12px 0 36px #0005;overflow:auto;overscroll-behavior:contain}
+#help::backdrop{background:#0008}
+#help[open]{animation:hin .22s ease-out}
+@keyframes hin{from{transform:translateX(40px)}}
+@media(prefers-reduced-motion:reduce){#help[open]{animation:none}}
+.hh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 14px 24px;background:var(--box);border-bottom:1px solid var(--line)}
+.hh h2{margin:0}
+#helpX{width:46px;padding:0;display:grid;place-items:center;border-color:var(--line)}
+.hb{padding:4px 24px 32px}
+.hb h3{font-size:17px;margin:24px 0 6px;font-weight:700}
+.hb p{margin:0 0 8px}
+.hb ol,.hb ul{margin:0;padding-left:22px}
+.hb li{margin:0 0 8px;padding-left:2px}
+html:not([lang=en]) .hb [lang=en],html[lang=en] .hb [lang=uk]{display:none}
+html:has(#help[open]){overflow:hidden;scrollbar-gutter:stable}
+@media(max-width:620px){#helpB{width:48px;padding:0;justify-content:center}#helpB span{display:none}}
 [hidden]{display:none!important}
 @media(max-width:760px){main{grid-template-columns:1fr}}
 @media(max-width:460px){h1{min-height:2.2em}}
@@ -99,7 +117,7 @@ section>label:not(.c)+label:not(.c),section>.c+label:not(.c){margin-top:12px}
 <body>
 <header>
   <div class="top"><span class="logo" role="img" aria-label="myttsside"></span>
-    <div class="set"><div class="tabs" id="lang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" lang="uk" aria-label="Українська">УКР</button><button type="button" data-l="en" lang="en" aria-label="English">ENG</button></div>
+    <div class="set"><button type="button" id="helpB" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.3 2.6c-1 .6-1.5 1.1-1.5 2.2M12 17.3v.1"/></svg><span>Інструкція</span></button><div class="tabs" id="lang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" lang="uk" aria-label="Українська">УКР</button><button type="button" data-l="en" lang="en" aria-label="English">ENG</button></div>
     <button type="button" id="theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div></div>
   <h1>Генератор номерних знаків України</h1>
   <div class="stage"><canvas id="view" role="img" aria-label="Перегляд номерного знака"></canvas></div>
@@ -165,12 +183,72 @@ section>label:not(.c)+label:not(.c),section>.c+label:not(.c){margin-top:12px}
   <a href="https://www.patreon.com/cw/myttsskwshop" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg>Patreon</a>
   <a href="https://www.instagram.com/myttsskwshop?igsh=OXFtY2NtY2tzaXZx&amp;utm_source=qr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a>
 </nav><p>Шрифти, розміри і синю зону відтворено за єдиними зразками з <a href="https://zakon.rada.gov.ua/laws/show/z0353-21">наказу МВС № 166</a> (редакція від 16.12.2025). Транзитні знаки автосалонів і дипломатичні до 2026 року в цій редакції відсутні, їх відтворено наближено. Знаки до 2004 року відтворено за фото і схемами, їхні розміри наближені. Смугу євро-знаків придумано для ігор, в Україні такого зразка немає. Збіг із реальним номером випадковий.</p></footer>
+<dialog id="help" aria-labelledby="helpT">
+<div class="hh"><h2 id="helpT">Інструкція</h2><button type="button" id="helpX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="hb"><div lang="uk">
+<h3>Як зробити номер</h3>
+<ol><li>Виберіть <b>Транспорт</b> і <b>Тип знака</b>. У списку є сучасні знаки, старі та радянські.</li>
+<li>Вкажіть регіон, цифри та серію. Якщо щось введено неправильно, сайт підкаже під полями. <b>Випадковий номер</b> заповнить усе сам.</li>
+<li>За потреби додайте отвори, винти, бруд або іржу.</li>
+<li>Поставте галочку, що текстура не для справжнього авто, і натисніть <b>Завантажити все (ZIP)</b>.</li></ol>
+<h3>Що в архіві</h3>
+<ul><li><b>Plate_D</b>: кольорова текстура (diffuse).</li>
+<li><b>Plate_NM</b>: нормал мап, рельєф літер і рамки.</li>
+<li><b>Plate_D1</b> і <b>Plate_NM1</b>: ті самі файли ще раз. Потрібні, якщо в моделі дві пари текстур номера. Вмикає <b>Додати копії в ZIP</b>.</li>
+<li><b>Plate_H</b>: карта висот, якщо її ввімкнено.</li></ul>
+<h3>Як поставити в Assetto Corsa</h3>
+<ol><li>Залиште формат DDS і напрям normal map <b>Assetto Corsa</b>.</li>
+<li>Розпакуйте файли в папку скіна: <code>content/cars/<wbr>назва_авто/<wbr>skins/<wbr>назва_скіна</code>. Якщо там уже є файли з такими назвами, спершу збережіть їх копію.</li>
+<li>Назви файлів мають збігатися з назвами текстур номера в моделі. Якщо в неї вони інші, перейменуйте файли.</li>
+<li>Номер розтягнутий або обрізаний? Модель розрахована на інші пропорції. Виберіть інший тип знака або змініть UV.</li></ol>
+<h3>Для 3D-редакторів</h3>
+<p>Виберіть формат PNG. Для Blender і Unity ставте напрям <b>OpenGL</b>, для Unreal Engine <b>DirectX</b>. Нормал мап підключайте як звичайні дані, без sRGB.</p>
+<h3>Налаштування текстури</h3>
+<ul><li><b>Масштаб</b>: 2× досить для гри. Більший дає чіткіші краї, але й важчі файли.</li>
+<li><b>Висота рельєфу</b>: 1,5 мм, як на справжніх знаках. Якщо в грі рельєфу майже не видно, збільшіть.</li>
+<li><b>Розміри степеня двійки</b>: для ігор і рушіїв, які цього вимагають.</li>
+<li><b>Прозорі кути</b>: заокруглені кути й отвори стають прозорими. Матеріал у моделі має підтримувати прозорість.</li>
+<li><b>Винти</b>: стають на місця отворів і є також на нормал мапі.</li>
+<li><b>Бруд</b> є для всіх знаків, <b>Іржа</b> лише для старих сталевих. Кнопка <b>Інший малюнок плям</b> змінює їх розташування.</li></ul>
+<h3>Перегляд</h3>
+<p>Кнопки під номером показують готовий вигляд і кожну карту окремо. <b>Лише відкриту карту</b> зберігає те, що зараз на екрані.</p>
+<p>Мова, тема й останній номер зберігаються у вашому браузері.</p>
+</div><div lang="en">
+<h3>How to make a plate</h3>
+<ol><li>Choose the <b>Vehicle</b> and the <b>Plate type</b>. The list has current, old and Soviet plates.</li>
+<li>Set the region, digits and series. If something is wrong, a hint appears below the fields. <b>Random plate</b> fills everything in for you.</li>
+<li>Add holes, screws, dirt or rust if you want them.</li>
+<li>Tick the box saying the texture is not for a real vehicle, then press <b>Download all (ZIP)</b>.</li></ol>
+<h3>What is in the archive</h3>
+<ul><li><b>Plate_D</b>: the colour texture (diffuse).</li>
+<li><b>Plate_NM</b>: the normal map, with the relief of the letters and frame.</li>
+<li><b>Plate_D1</b> and <b>Plate_NM1</b>: the same files again, for models with two pairs of plate textures. Turned on by <b>Add copies to the ZIP</b>.</li>
+<li><b>Plate_H</b>: the height map, if you turned it on.</li></ul>
+<h3>How to install in Assetto Corsa</h3>
+<ol><li>Keep the DDS format and the <b>Assetto Corsa</b> normal map direction.</li>
+<li>Unpack the files into the skin folder: <code>content/cars/<wbr>car_name/<wbr>skins/<wbr>skin_name</code>. If it already has files with these names, back them up first.</li>
+<li>The file names must match the names of the plate textures in the model. If the model uses other names, rename the files.</li>
+<li>Is the plate stretched or cropped? The model expects other proportions. Choose another plate type or change the UV.</li></ol>
+<h3>For 3D editors</h3>
+<p>Choose the PNG format. Use the <b>OpenGL</b> direction for Blender and Unity, and <b>DirectX</b> for Unreal Engine. Load the normal map as plain data, not sRGB.</p>
+<h3>Texture settings</h3>
+<ul><li><b>Scale</b>: 2× is enough for a game. A higher one gives sharper edges but larger files.</li>
+<li><b>Relief height</b>: 1.5 mm, as on real plates. Raise it if the relief is hard to see in the game.</li>
+<li><b>Power-of-two size</b>: for games and engines that require it.</li>
+<li><b>Transparent corners</b>: the rounded corners and the holes become transparent. The model's material must support transparency.</li>
+<li><b>Screws</b>: they sit where the holes are and also appear in the normal map.</li>
+<li><b>Dirt</b> works on every plate, <b>Rust</b> only on old steel ones. The <b>Different spots</b> button changes where they appear.</li></ul>
+<h3>Preview</h3>
+<p>The buttons under the plate show the finished look and each map separately. <b>Only the open map</b> saves what is on screen now.</p>
+<p>The language, theme and last plate are kept in your browser.</p>
+</div></div>
+</dialog>
 
 <script>
 {
 const $=i=>document.getElementById(i), S='ABCEHIKMOPTX';
 /* Переклад: ключ — український текст зі сторінки */
-const EN={"Контакти":"Contacts","Формат файлів":"File format","DDS, для гри":"DDS, for the game","DDS зберігається без стиснення, з mip-рівнями":"DDS is saved uncompressed, with mip levels","Додати копії в ZIP":"Add copies to the ZIP","Ще раз ті самі файли з назвами Plate_D1 і Plate_NM1":"The same files again, named Plate_D1 and Plate_NM1","Додати карту висот у ZIP":"Add the height map to the ZIP","Файл Plate_H":"File Plate_H",
+const EN={"Інструкція":"Guide","Закрити":"Close","Контакти":"Contacts","Формат файлів":"File format","DDS, для гри":"DDS, for the game","DDS зберігається без стиснення, з mip-рівнями":"DDS is saved uncompressed, with mip levels","Додати копії в ZIP":"Add copies to the ZIP","Ще раз ті самі файли з назвами Plate_D1 і Plate_NM1":"The same files again, named Plate_D1 and Plate_NM1","Додати карту висот у ZIP":"Add the height map to the ZIP","Файл Plate_H":"File Plate_H",
 "Генератор номерних знаків України":"Ukrainian licence plate generator",
 "Перегляд номерного знака":"Licence plate preview",
 "Перегляд":"Preview",
@@ -983,8 +1061,13 @@ function language(){
   for(const[n,k,s]of texts)n.data=s.replace(k,()=>tr(k));
   $('view').setAttribute('aria-label',tr('Перегляд номерного знака'));
   for(const b of $('lang').children)b.setAttribute('aria-pressed',(b.dataset.l==='en')===en);
-  document.querySelector('.soc').setAttribute('aria-label',tr('Контакти'));themeLabel();
+  document.querySelector('.soc').setAttribute('aria-label',tr('Контакти'));
+  $('helpB').title=tr('Інструкція');$('helpB').setAttribute('aria-label',tr('Інструкція'));$('helpX').title=tr('Закрити');$('helpX').setAttribute('aria-label',tr('Закрити'));themeLabel();
 }
+/* Інструкція: обидві мови є в розмітці, видно ту, що збігається з мовою сторінки */
+$('helpB').onclick=()=>{$('help').showModal();$('help').scrollTop=0};
+$('helpX').onclick=()=>$('help').close();
+$('help').onmousedown=e=>{if(e.target===$('help')&&e.clientX<$('help').getBoundingClientRect().left)$('help').close()}; // клік повз панель
 $('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.lang=b.dataset.l;keep();$('msg').textContent='';language();sync();go()};
 const setTheme=d=>{if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;themeLabel()};
 $('theme').onclick=()=>{setTheme(!dark());ui.theme=dark()?'dark':'light';keep()};
