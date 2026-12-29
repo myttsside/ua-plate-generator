@@ -92,19 +92,65 @@ section>label:not(.c)+label:not(.c),section>.c+label:not(.c){margin-top:12px}
 .soc svg{width:26px;height:26px;fill:currentColor;flex:none}
 #helpB{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;background:var(--deep);border:0;border-radius:8px;color:#fff}
 #helpB svg,#helpX svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#help{position:fixed;inset:0 0 0 auto;width:min(500px,100%);height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--box);color:var(--ink);box-shadow:-12px 0 36px #0005;overflow:auto;overscroll-behavior:contain}
+#help{position:fixed;inset:0 0 0 auto;width:min(560px,100%);height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--box);color:var(--ink);box-shadow:-12px 0 36px #0005;overflow:auto;overscroll-behavior:contain}
 #help::backdrop{background:#0008}
 #help[open]{animation:hin .22s ease-out}
 @keyframes hin{from{transform:translateX(40px)}}
 @media(prefers-reduced-motion:reduce){#help[open]{animation:none}}
-.hh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 14px 24px;background:var(--box);border-bottom:1px solid var(--line)}
+.hh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 14px 24px;background:var(--box);border-bottom:1px solid var(--line)}
 .hh h2{margin:0}
 #helpX{width:46px;padding:0;display:grid;place-items:center;border-color:var(--line)}
 .hb{padding:4px 24px 32px}
-.hb h3{font-size:17px;margin:24px 0 6px;font-weight:700}
-.hb p{margin:0 0 8px}
-.hb ol,.hb ul{margin:0;padding-left:22px}
-.hb li{margin:0 0 8px;padding-left:2px}
+.hb h3{font-size:19px;margin:34px 0 14px;font-weight:700}
+.hb>div>h3:first-child{margin-top:20px}
+.hb p{margin:0 0 10px}
+.hb ol,.hb ul{list-style:none;margin:0;padding:0}
+.hb canvas{display:block;max-width:100%;height:auto}
+.hb svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:n}
+.steps li{counter-increment:n;margin-bottom:22px}
+.steps p{position:relative;margin:0;padding-left:40px;min-height:28px}
+.steps p::before{content:counter(n);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#101a2c;font-weight:700;font-size:15px}
+.fig{background:var(--blue);color:#fff;border-radius:10px;padding:20px;margin-bottom:12px;font-size:14px}
+.fig canvas{filter:drop-shadow(0 4px 5px #0006)}
+.fan{display:grid;grid-template-columns:1.72fr 1fr;gap:14px 18px;align-items:center}
+.fan canvas{width:100%}
+.fan canvas:first-child{grid-area:1/2/3/3}
+.call{position:relative;padding-bottom:34px}
+.call canvas{width:100%}
+.call span{position:absolute;bottom:0;height:26px;border-top:2px solid var(--yellow);padding-top:4px;line-height:20px;text-align:center;font-weight:500}
+.call span:nth-of-type(1){left:11%;width:22%}.call span:nth-of-type(2){left:37%;width:33%}.call span:nth-of-type(3){left:74%;width:22%}
+.pair{display:flex;align-items:center;justify-content:center;gap:16px}
+.pair canvas{flex:0 1 190px;width:190px}
+.pair div{flex:0 1 200px;display:grid;justify-items:center;gap:10px}
+.pair .no,.pair .ok{width:28px;height:28px;padding:4px;border-radius:50%;background:#c81e1e;stroke-width:3}
+.pair .ok{background:#1d7a3d}
+.mock{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;color:#101a2c}
+.mc{display:flex;align-items:center;gap:10px}
+.mc svg{width:26px;height:26px;padding:3px;border-radius:5px;background:#fff;color:#0b49b5;stroke-width:3.4}
+.mc i{width:90px;height:20px;background:linear-gradient(#fff9 0 0) 0 2px/100% 5px no-repeat,linear-gradient(#fff9 0 0) 0 13px/64% 5px no-repeat}
+.mb{background:var(--yellow);border-radius:7px;padding:11px 18px;font-weight:700;font-size:16px;box-shadow:0 0 0 5px #ffffff40}
+.ms{flex:1 1 150px;background:#fff;border-radius:7px;padding:8px 12px;font-weight:700;font-size:15px}
+.ms small{color:#51607a;font-size:13px}
+.tree{display:grid;gap:7px;width:max-content;max-width:100%;margin:auto;font-size:15px}
+.tree span{display:flex;align-items:center;gap:9px}
+.tree span:nth-child(2){margin-left:22px}.tree span:nth-child(3){margin-left:44px}.tree span:nth-child(4){margin-left:66px;font-weight:700}
+.tree .fl{margin-left:88px;background:#fff;color:#101a2c;border-radius:6px;padding:6px 12px 6px 8px;font-weight:700}
+.tree .fl canvas{width:48px;filter:none}
+.tree .fo{fill:var(--yellow);stroke:none}
+.ren{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+.ren span{background:#fff;color:#101a2c;border-radius:6px;padding:8px 12px;font-weight:700;font-size:15px}
+.ren span:last-child{background:var(--yellow)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.hb .tiles{margin:0 0 14px}
+.tiles canvas{width:100%;border-radius:8px;margin-bottom:8px}
+.tiles p{font-size:15px;line-height:1.4;margin:0}
+.rows li{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.rows canvas{width:116px;flex:none;border-radius:8px}
+.rows p{margin:0;font-size:15px;line-height:1.45}
+.views canvas{width:100%}
+.views div{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:10px;font-weight:500}
+@media(max-width:460px){.hb{padding-inline:16px}.hh{padding-left:16px}.fig{padding:16px 14px}.tree span:nth-child(2){margin-left:12px}.tree span:nth-child(3){margin-left:24px}.tree span:nth-child(4){margin-left:36px}.tree .fl{margin-left:48px}.views div{font-size:13px}}
 html:not([lang=en]) .hb [lang=en],html[lang=en] .hb [lang=uk]{display:none}
 html:has(#help[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(max-width:620px){#helpB{width:48px;padding:0;justify-content:center}#helpB span{display:none}}
@@ -187,58 +233,86 @@ html:has(#help[open]){overflow:hidden;scrollbar-gutter:stable}
 <div class="hh"><h2 id="helpT">Інструкція</h2><button type="button" id="helpX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="hb"><div lang="uk">
 <h3>Як зробити номер</h3>
-<ol><li>Виберіть <b>Транспорт</b> і <b>Тип знака</b>. У списку є сучасні знаки, старі та радянські.</li>
-<li>Вкажіть регіон, цифри та серію. Якщо щось введено неправильно, сайт підкаже під полями. <b>Випадковий номер</b> заповнить усе сам.</li>
-<li>За потреби додайте отвори, винти, бруд або іржу.</li>
-<li>Поставте галочку, що текстура не для справжнього авто, і натисніть <b>Завантажити все (ZIP)</b>.</li></ol>
+<ol class="steps">
+<li><div class="fig"><div class="fan"><canvas data-g="p80" width="400" height="317" aria-hidden="true"></canvas><canvas data-g="p59" width="560" height="134" aria-hidden="true"></canvas><canvas data-g="pstd" width="600" height="130" aria-hidden="true"></canvas></div></div><p>Виберіть <b>Транспорт</b> і <b>Тип знака</b>. У списку є сучасні знаки, старі та радянські.</p></li>
+<li><div class="fig"><div class="call"><canvas data-g="pstd" width="860" height="186" aria-hidden="true"></canvas><span>Регіон</span><span>Цифри</span><span>Серія</span></div></div><p>Вкажіть регіон, цифри та серію. Якщо щось введено неправильно, сайт підкаже під полями. <b>Випадковий номер</b> заповнить усе сам.</p></li>
+<li><div class="fig"><div class="pair"><canvas data-g="p80" width="400" height="317" aria-hidden="true"></canvas><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><canvas data-g="worn" width="400" height="317" aria-hidden="true"></canvas></div></div><p>За потреби додайте отвори, винти, бруд або іржу.</p></li>
+<li><div class="fig"><div class="mock" aria-hidden="true"><span class="mc"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><i></i></span><span class="mb">Завантажити все (ZIP)</span></div></div><p>Поставте галочку, що текстура не для справжнього авто, і натисніть <b>Завантажити все (ZIP)</b>.</p></li>
+</ol>
 <h3>Що в архіві</h3>
-<ul><li><b>Plate_D</b>: кольорова текстура (diffuse).</li>
-<li><b>Plate_NM</b>: нормал мап, рельєф літер і рамки.</li>
-<li><b>Plate_D1</b> і <b>Plate_NM1</b>: ті самі файли ще раз. Потрібні, якщо в моделі дві пари текстур номера. Вмикає <b>Додати копії в ZIP</b>.</li>
-<li><b>Plate_H</b>: карта висот, якщо її ввімкнено.</li></ul>
+<ul class="tiles">
+<li><canvas data-g="mD" width="430" height="187" aria-hidden="true"></canvas><p><b>Plate_D</b>: кольорова текстура (diffuse).</p></li>
+<li><canvas data-g="mN" width="430" height="187" aria-hidden="true"></canvas><p><b>Plate_NM</b>: нормал мап, рельєф літер і рамки.</p></li>
+<li><canvas data-g="mC" width="430" height="187" aria-hidden="true"></canvas><p><b>Plate_D1, Plate_NM1</b>: ті самі файли ще раз, якщо в моделі дві пари текстур номера. Вмикає <b>Додати копії в ZIP</b>.</p></li>
+<li><canvas data-g="mH" width="430" height="187" aria-hidden="true"></canvas><p><b>Plate_H</b>: карта висот, якщо її ввімкнено.</p></li>
+</ul>
 <h3>Як поставити в Assetto Corsa</h3>
-<ol><li>Залиште формат DDS і напрям normal map <b>Assetto Corsa</b>.</li>
-<li>Розпакуйте файли в папку скіна: <code>content/cars/<wbr>назва_авто/<wbr>skins/<wbr>назва_скіна</code>. Якщо там уже є файли з такими назвами, спершу збережіть їх копію.</li>
-<li>Назви файлів мають збігатися з назвами текстур номера в моделі. Якщо в неї вони інші, перейменуйте файли.</li>
-<li>Номер розтягнутий або обрізаний? Модель розрахована на інші пропорції. Виберіть інший тип знака або змініть UV.</li></ol>
+<ol class="steps">
+<li><div class="fig"><div class="mock" aria-hidden="true"><span class="ms"><small>Формат файлів</small>DDS, для гри</span><span class="ms"><small>Напрям normal map</small>Assetto Corsa</span></div></div><p>Залиште формат DDS і напрям normal map <b>Assetto Corsa</b>.</p></li>
+<li><div class="fig"><div class="tree" aria-hidden="true"><span><svg class="fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.700l2 2.500h8.300A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z"/></svg>content/cars</span><span><svg class="fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.700l2 2.500h8.300A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z"/></svg>назва_авто</span><span><svg class="fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.700l2 2.500h8.300A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z"/></svg>skins</span><span><svg class="fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.700l2 2.500h8.300A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z"/></svg>назва_скіна</span><span class="fl"><canvas data-g="mD" width="96" height="42" aria-hidden="true"></canvas>Plate_D.dds</span><span class="fl"><canvas data-g="mN" width="96" height="42" aria-hidden="true"></canvas>Plate_NM.dds</span></div></div><p>Розпакуйте файли в папку скіна. Якщо там уже є файли з такими назвами, спершу збережіть їх копію.</p></li>
+<li><div class="fig"><div class="ren" aria-hidden="true"><span>Plate_D.dds</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>назва_з_моделі.dds</span></div></div><p>Назви файлів мають збігатися з назвами текстур номера в моделі. Якщо в неї вони інші, перейменуйте файли.</p></li>
+<li><div class="fig"><div class="pair"><div><canvas data-g="bad" width="400" height="200" aria-hidden="true"></canvas><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div><canvas data-g="good" width="400" height="200" aria-hidden="true"></canvas><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></div></div></div><p>Номер розтягнутий або стиснутий? Модель розрахована на інші пропорції. Виберіть інший тип знака або змініть UV.</p></li>
+</ol>
 <h3>Для 3D-редакторів</h3>
-<p>Виберіть формат PNG. Для Blender і Unity ставте напрям <b>OpenGL</b>, для Unreal Engine <b>DirectX</b>. Нормал мап підключайте як звичайні дані, без sRGB.</p>
+<p>Виберіть формат PNG і напрям normal map для своєї програми. У них протилежний зелений канал.</p>
+<ul class="tiles">
+<li><canvas data-g="ed1" width="430" height="240" aria-hidden="true"></canvas><p><b>OpenGL</b>: Blender, Unity</p></li>
+<li><canvas data-g="ed2" width="430" height="240" aria-hidden="true"></canvas><p><b>DirectX</b>: Unreal Engine</p></li>
+</ul>
+<p>Нормал мап підключайте як звичайні дані, без sRGB.</p>
 <h3>Налаштування текстури</h3>
-<ul><li><b>Масштаб</b>: 2× досить для гри. Більший дає чіткіші краї, але й важчі файли.</li>
-<li><b>Висота рельєфу</b>: 1,5 мм, як на справжніх знаках. Якщо в грі рельєфу майже не видно, збільшіть.</li>
-<li><b>Розміри степеня двійки</b>: для ігор і рушіїв, які цього вимагають.</li>
-<li><b>Прозорі кути</b>: заокруглені кути й отвори стають прозорими. Матеріал у моделі має підтримувати прозорість.</li>
-<li><b>Винти</b>: стають на місця отворів і є також на нормал мапі.</li>
-<li><b>Бруд</b> є для всіх знаків, <b>Іржа</b> лише для старих сталевих. Кнопка <b>Інший малюнок плям</b> змінює їх розташування.</li></ul>
+<ul class="rows">
+<li><canvas data-g="oS" width="232" height="144" aria-hidden="true"></canvas><p><b>Масштаб</b>: 2× досить для гри. Більший дає чіткіші краї, але й важчі файли.</p></li>
+<li><canvas data-g="oR" width="232" height="144" aria-hidden="true"></canvas><p><b>Висота рельєфу</b>: 1,5 мм, як на справжніх знаках. Якщо в грі рельєфу майже не видно, збільшіть.</p></li>
+<li><canvas data-g="oP" width="232" height="144" aria-hidden="true"></canvas><p><b>Розміри степеня двійки</b>: для ігор і рушіїв, які цього вимагають.</p></li>
+<li><canvas data-g="oA" width="232" height="144" aria-hidden="true"></canvas><p><b>Прозорі кути</b>: заокруглені кути й отвори стають прозорими. Матеріал у моделі має підтримувати прозорість.</p></li>
+<li><canvas data-g="oB" width="232" height="144" aria-hidden="true"></canvas><p><b>Винти</b>: стають на місця отворів і є також на нормал мапі.</p></li>
+<li><canvas data-g="oW" width="232" height="144" aria-hidden="true"></canvas><p><b>Бруд</b> є для всіх знаків, <b>Іржа</b> лише для старих сталевих. Кнопка <b>Інший малюнок плям</b> змінює їх розташування.</p></li>
+</ul>
 <h3>Перегляд</h3>
+<div class="fig views"><canvas data-g="view" width="860" height="186" aria-hidden="true"></canvas><div><span>Перегляд</span><span>Diffuse</span><span>Normal</span><span>Height</span></div></div>
 <p>Кнопки під номером показують готовий вигляд і кожну карту окремо. <b>Лише відкриту карту</b> зберігає те, що зараз на екрані.</p>
 <p>Мова, тема й останній номер зберігаються у вашому браузері.</p>
 </div><div lang="en">
 <h3>How to make a plate</h3>
-<ol><li>Choose the <b>Vehicle</b> and the <b>Plate type</b>. The list has current, old and Soviet plates.</li>
-<li>Set the region, digits and series. If something is wrong, a hint appears below the fields. <b>Random plate</b> fills everything in for you.</li>
-<li>Add holes, screws, dirt or rust if you want them.</li>
-<li>Tick the box saying the texture is not for a real vehicle, then press <b>Download all (ZIP)</b>.</li></ol>
+<ol class="steps">
+<li><div class="fig"><div class="fan"><canvas data-g="p80" width="400" height="317" aria-hidden="true"></canvas><canvas data-g="p59" width="560" height="134" aria-hidden="true"></canvas><canvas data-g="pstd" width="600" height="130" aria-hidden="true"></canvas></div></div><p>Choose the <b>Vehicle</b> and the <b>Plate type</b>. The list has current, old and Soviet plates.</p></li>
+<li><div class="fig"><div class="call"><canvas data-g="pstd" width="860" height="186" aria-hidden="true"></canvas><span>Region</span><span>Digits</span><span>Series</span></div></div><p>Set the region, digits and series. If something is wrong, a hint appears below the fields. <b>Random plate</b> fills everything in for you.</p></li>
+<li><div class="fig"><div class="pair"><canvas data-g="p80" width="400" height="317" aria-hidden="true"></canvas><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><canvas data-g="worn" width="400" height="317" aria-hidden="true"></canvas></div></div><p>Add holes, screws, dirt or rust if you want them.</p></li>
+<li><div class="fig"><div class="mock" aria-hidden="true"><span class="mc"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><i></i></span><span class="mb">Download all (ZIP)</span></div></div><p>Tick the box saying the texture is not for a real vehicle, then press <b>Download all (ZIP)</b>.</p></li>
+</ol>
 <h3>What is in the archive</h3>
-<ul><li><b>Plate_D</b>: the colour texture (diffuse).</li>
-<li><b>Plate_NM</b>: the normal map, with the relief of the letters and frame.</li>
-<li><b>Plate_D1</b> and <b>Plate_NM1</b>: the same files again, for models with two pairs of plate textures. Turned on by <b>Add copies to the ZIP</b>.</li>
-<li><b>Plate_H</b>: the height map, if you turned it on.</li></ul>
+<ul class="tiles">
+<li><canvas data-g="mD" width="430" height="187" aria-hidden="true"></canvas><p><b>Plate_D</b>: the colour texture (diffuse).</p></li>
+<li><canvas data-g="mN" width="430" height="187" aria-hidden="true"></canvas><p><b>Plate_NM</b>: the normal map, relief of the letters and frame.</p></li>
+<li><canvas data-g="mC" width="430" height="187" aria-hidden="true"></canvas><p><b>Plate_D1, Plate_NM1</b>: the same files again, for models with two pairs of plate textures. Turned on by <b>Add copies to the ZIP</b>.</p></li>
+<li><canvas data-g="mH" width="430" height="187" aria-hidden="true"></canvas><p><b>Plate_H</b>: the height map, if you turned it on.</p></li>
+</ul>
 <h3>How to install in Assetto Corsa</h3>
-<ol><li>Keep the DDS format and the <b>Assetto Corsa</b> normal map direction.</li>
-<li>Unpack the files into the skin folder: <code>content/cars/<wbr>car_name/<wbr>skins/<wbr>skin_name</code>. If it already has files with these names, back them up first.</li>
-<li>The file names must match the names of the plate textures in the model. If the model uses other names, rename the files.</li>
-<li>Is the plate stretched or cropped? The model expects other proportions. Choose another plate type or change the UV.</li></ol>
+<ol class="steps">
+<li><div class="fig"><div class="mock" aria-hidden="true"><span class="ms"><small>File format</small>DDS, for the game</span><span class="ms"><small>Normal map direction</small>Assetto Corsa</span></div></div><p>Keep the DDS format and the <b>Assetto Corsa</b> normal map direction.</p></li>
+<li><div class="fig"><div class="tree" aria-hidden="true"><span><svg class="fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.700l2 2.500h8.300A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z"/></svg>content/cars</span><span><svg class="fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.700l2 2.500h8.300A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z"/></svg>car_name</span><span><svg class="fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.700l2 2.500h8.300A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z"/></svg>skins</span><span><svg class="fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.700l2 2.500h8.300A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z"/></svg>skin_name</span><span class="fl"><canvas data-g="mD" width="96" height="42" aria-hidden="true"></canvas>Plate_D.dds</span><span class="fl"><canvas data-g="mN" width="96" height="42" aria-hidden="true"></canvas>Plate_NM.dds</span></div></div><p>Unpack the files into the skin folder. If it already has files with these names, back them up first.</p></li>
+<li><div class="fig"><div class="ren" aria-hidden="true"><span>Plate_D.dds</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>name_in_model.dds</span></div></div><p>The file names must match the names of the plate textures in the model. If the model uses other names, rename the files.</p></li>
+<li><div class="fig"><div class="pair"><div><canvas data-g="bad" width="400" height="200" aria-hidden="true"></canvas><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div><canvas data-g="good" width="400" height="200" aria-hidden="true"></canvas><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></div></div></div><p>Is the plate stretched or squashed? The model expects other proportions. Choose another plate type or change the UV.</p></li>
+</ol>
 <h3>For 3D editors</h3>
-<p>Choose the PNG format. Use the <b>OpenGL</b> direction for Blender and Unity, and <b>DirectX</b> for Unreal Engine. Load the normal map as plain data, not sRGB.</p>
+<p>Choose the PNG format and the normal map direction for your program. Their green channels are opposite.</p>
+<ul class="tiles">
+<li><canvas data-g="ed1" width="430" height="240" aria-hidden="true"></canvas><p><b>OpenGL</b>: Blender, Unity</p></li>
+<li><canvas data-g="ed2" width="430" height="240" aria-hidden="true"></canvas><p><b>DirectX</b>: Unreal Engine</p></li>
+</ul>
+<p>Load the normal map as plain data, not sRGB.</p>
 <h3>Texture settings</h3>
-<ul><li><b>Scale</b>: 2× is enough for a game. A higher one gives sharper edges but larger files.</li>
-<li><b>Relief height</b>: 1.5 mm, as on real plates. Raise it if the relief is hard to see in the game.</li>
-<li><b>Power-of-two size</b>: for games and engines that require it.</li>
-<li><b>Transparent corners</b>: the rounded corners and the holes become transparent. The model's material must support transparency.</li>
-<li><b>Screws</b>: they sit where the holes are and also appear in the normal map.</li>
-<li><b>Dirt</b> works on every plate, <b>Rust</b> only on old steel ones. The <b>Different spots</b> button changes where they appear.</li></ul>
+<ul class="rows">
+<li><canvas data-g="oS" width="232" height="144" aria-hidden="true"></canvas><p><b>Scale</b>: 2× is enough for a game. A higher one gives sharper edges but larger files.</p></li>
+<li><canvas data-g="oR" width="232" height="144" aria-hidden="true"></canvas><p><b>Relief height</b>: 1.5 mm, as on real plates. Raise it if the relief is hard to see in the game.</p></li>
+<li><canvas data-g="oP" width="232" height="144" aria-hidden="true"></canvas><p><b>Power-of-two size</b>: for games and engines that require it.</p></li>
+<li><canvas data-g="oA" width="232" height="144" aria-hidden="true"></canvas><p><b>Transparent corners</b>: the rounded corners and the holes become transparent. The model's material must support transparency.</p></li>
+<li><canvas data-g="oB" width="232" height="144" aria-hidden="true"></canvas><p><b>Screws</b>: they sit where the holes are and also appear in the normal map.</p></li>
+<li><canvas data-g="oW" width="232" height="144" aria-hidden="true"></canvas><p><b>Dirt</b> works on every plate, <b>Rust</b> only on old steel ones. The <b>Different spots</b> button changes where they appear.</p></li>
+</ul>
 <h3>Preview</h3>
+<div class="fig views"><canvas data-g="view" width="860" height="186" aria-hidden="true"></canvas><div><span>Preview</span><span>Diffuse</span><span>Normal</span><span>Height</span></div></div>
 <p>The buttons under the plate show the finished look and each map separately. <b>Only the open map</b> saves what is on screen now.</p>
 <p>The language, theme and last plate are kept in your browser.</p>
 </div></div>
@@ -1002,10 +1076,10 @@ async function out(all){
 }
 $('zip').onclick=()=>out(true);$('png').onclick=()=>out(false);
 /* ---------- список типів із мініатюрами ---------- */
-const thumbs={};
+const thumbs={},sample=t=>({num:'12345'.slice(0,t.n||4),code:t.sr?norm(t.sr[0].slice(0,2)):'AA',let:'A',country:'014',dk:'CD',svc:'E',sym:t.sy?t.sy[0][0]:'',ser:t.list?(t.list.includes('AD')?'AD':t.list[0]):t.sd||'AB',pre:t.f.includes('dealer')?'T1':REG[0][1],mil:norm('A9'),text:norm('КОЗАК')});
 function thumb(k){ // зразок номера цього типу, один раз
   if(thumbs[k])return thumbs[k];
-  const t=T[k],[mw,mh]=t.size,d={num:'12345'.slice(0,t.n||4),code:t.sr?norm(t.sr[0].slice(0,2)):'AA',let:'A',country:'014',dk:'CD',svc:'E',sym:t.sy?t.sy[0][0]:'',ser:t.list?(t.list.includes('AD')?'AD':t.list[0]):t.sd||'AB',pre:t.f.includes('dealer')?'T1':REG[0][1],mil:norm('A9'),text:norm('КОЗАК')};
+  const t=T[k],[mw,mh]=t.size,d=sample(t);
   let s=render({t,d},{scale:mw>400?.9:1.2,pot:false,alpha:true,holes:false}).D;const W2=Math.round(Math.min(112,44*mw/mh)*2);
   while(s.width>W2){const w=Math.max(W2,Math.ceil(s.width/2)),n=mk(w,Math.round(w*mh/mw)),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,n.width,n.height);s=n}
   return thumbs[k]=s;
@@ -1065,7 +1139,30 @@ function language(){
   $('helpB').title=tr('Інструкція');$('helpB').setAttribute('aria-label',tr('Інструкція'));$('helpX').title=tr('Закрити');$('helpX').setAttribute('aria-label',tr('Закрити'));themeLabel();
 }
 /* Інструкція: обидві мови є в розмітці, видно ту, що збігається з мовою сторінки */
-$('helpB').onclick=()=>{$('help').showModal();$('help').scrollTop=0};
+$('helpB').onclick=()=>{$('help').showModal();$('help').scrollTop=0;figures()};
+/* Малюнки інструкції робить сам генератор, один раз, коли її вперше відкрили. Кадр [x, y, ширина, висота] у мм */
+let figDone=false;
+async function figures(){
+  if(figDone)return;figDone=true;await ready;
+  const cache={},get=(k,o={})=>{const O={scale:.9,pot:false,alpha:true,holes:false,scr:'',dirt:0,rust:0,dep:1.5,nf:'ac',seed:1,...o};return cache[k+JSON.stringify(o)]??={r:render({t:T[k],d:{...sample(T[k]),...(k==='std'?{ser:'AB'}:{})}},O),O}};
+  const put=(x,k,o,kind='lit',f,to)=>{const{r,O}=get(k,o),[mw,mh]=T[k].size,[a,b,c,d]=f||[0,0,mw,mh],[X,Y,W,H]=to||[0,0,x.canvas.width,x.canvas.height];x.drawImage(map(r,kind,{...O,...o}),a*r.sx,b*r.sy,c*r.sx,d*r.sy,X,Y,W,H)};
+  const half=(x,a,b)=>{const w=x.canvas.width/2,h=x.canvas.height;a([0,0,w-2,h]);b([w+2,0,w-2,h])},Z=[50,6,230,100];
+  const F={pstd:x=>put(x,'std'),p59:x=>put(x,'s59'),p80:x=>put(x,'s80q'),worn:x=>put(x,'s80q',{scr:'ph',rust:.45,dirt:.3}),
+    mD:x=>put(x,'std',{},'diffuse',Z),mN:x=>put(x,'std',{},'normal',Z),mH:x=>put(x,'std',{},'height',Z),
+    mC:x=>half(x,q=>put(x,'std',{},'diffuse',[52,6,115,100],q),q=>put(x,'std',{},'normal',[52,6,115,100],q)),
+    bad:x=>put(x,'std'),good:x=>put(x,'square'),
+    ed1:x=>put(x,'std',{scale:2,nf:'gl'},'normal',[53,14,150,84]),ed2:x=>put(x,'std',{scale:2,nf:'dx'},'normal',[53,14,150,84]),
+    oS:x=>{x.imageSmoothingEnabled=false;half(x,q=>put(x,'pstd',{scale:.5},'diffuse',[112,20,16,20.4],q),q=>put(x,'pstd',{scale:3},'diffuse',[112,20,16,20.4],q))},
+    oR:x=>half(x,q=>put(x,'std',{scale:2,dep:.4},'normal',[58,17,64,80],q),q=>put(x,'std',{scale:2,dep:4.5},'normal',[58,17,64,80],q)),
+    oP:x=>{const{width:w,height:h}=x.canvas;x.fillStyle='#0b49b5';x.fillRect(0,0,w,h);put(x,'std',{},'lit',null,[16,28,w-32,(w-32)/4]);x.fillStyle='#fff';x.font='600 25px "Golos Text",sans-serif';x.textAlign='center';x.fillText('2048 × 512',w/2,h-24)},
+    oA:x=>{const{width:w,height:h}=x.canvas;for(let i=0;i*18<w;i++)for(let j=0;j*18<h;j++){x.fillStyle=(i+j)%2?'#c4cbd6':'#fff';x.fillRect(i*18,j*18,18,18)}put(x,'s80q',{scale:2,holes:true},'lit',[-6,-5,58,36])},
+    oB:x=>half(x,q=>put(x,'s80q',{scale:2,scr:'ph'},'lit',[135,5.5,18,22.300],q),q=>put(x,'s80q',{scale:2,scr:'hex'},'lit',[135,5.5,18,22.3],q)),
+    oW:x=>half(x,q=>put(x,'std',{dirt:.75},'lit',[62,50,48,60],q),q=>put(x,'s80q',{scr:'ph',rust:.6,dirt:.3},'lit',[0,90,64,80],q)),
+    view:x=>['lit','diffuse','normal','height'].forEach((k,i)=>{const w=x.canvas.width/4;put(x,'std',{},k,[i*130,0,130,112],[i*w,0,w,x.canvas.height])})};
+  const all=[...$('help').querySelectorAll('canvas')],done={};
+  for(const c of all.sort((a,b)=>!!b.offsetWidth-!!a.offsetWidth)){const x=c.getContext('2d'),k=c.dataset.g;x.imageSmoothingQuality='high'; // спершу видима мова, друга бере готові малюнки
+    if(done[k])x.drawImage(done[k],0,0,c.width,c.height);else{F[k](x);done[k]=c;await new Promise(r=>setTimeout(r))}}
+}
 $('helpX').onclick=()=>$('help').close();
 $('help').onmousedown=e=>{if(e.target===$('help')&&e.clientX<$('help').getBoundingClientRect().left)$('help').close()}; // клік повз панель
 $('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.lang=b.dataset.l;keep();$('msg').textContent='';language();sync();go()};
