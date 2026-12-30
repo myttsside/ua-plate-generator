@@ -11,6 +11,7 @@ export const ENGLISH = {
   мм: 'mm',
   'мм, текстура': 'mm, texture',
   Контакти: 'Contacts',
+  Версія: 'Version',
   'Шрифти, розміри і синю зону відтворено за єдиними зразками з': 'Fonts, sizes and the blue band follow the official samples in',
   'наказу МВС № 166': 'Interior Ministry order No. 166',
   '(редакція від 16.12.2025). Транзитні знаки автосалонів і дипломатичні до 2026 року в цій редакції відсутні, їх відтворено наближено. Знаки до 2004 року відтворено за фото і схемами, їхні розміри наближені. Смугу євро-знаків придумано для ігор, в Україні такого зразка немає. Збіг із реальним номером випадковий.': '(version of 16 December 2025). Dealer transit plates and diplomatic plates used before 2026 are not in that version, so they are approximate. Plates from before 2004 follow photos and diagrams, and their sizes are approximate. The euro band was made up for games, Ukraine has no such plate. Any match with a real plate is a coincidence.',

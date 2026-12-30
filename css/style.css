@@ -502,6 +502,11 @@ footer p {
   margin: 0;
 }
 
+footer .version {
+  margin-top: 14px;
+  font-weight: 700;
+}
+
 .socials {
   display: flex;
   flex-wrap: wrap;
