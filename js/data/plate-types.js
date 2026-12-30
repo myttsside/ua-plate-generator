@@ -1031,7 +1031,7 @@ const GROUPS = [
   { name: 'СРСР, 1946–1959', types: TYPES_1946 },
   { name: 'Транзитні', types: TRANSIT_TYPES },
   { name: 'Дипломатичні', types: DIPLOMATIC_TYPES },
-  { name: 'Міліція', types: MILITIA_TYPES },
+  { name: 'Міліція, 1990–2015', types: MILITIA_TYPES },
   { name: 'Державні служби', types: SERVICE_TYPES },
   { name: 'З євросмугою', types: EURO_TYPES },
 ];

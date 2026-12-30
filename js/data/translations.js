@@ -147,6 +147,7 @@ export const ENGLISH = {
   'ДСНС, ДПСУ, НГУ, СБУ, УДО': 'Rescue, border guard, National Guard, SBU, UDO',
   'Національна поліція': 'National Police',
   Міліція: 'Militia',
+  'Міліція, 1990–2015': 'Militia, 1990–2015',
   'Із зіркою, 2005–2015': 'With star, 2005–2015',
   'Із літерами, 2000–2005': 'With letters, 2000–2005',
   Електромотоцикл: 'Electric motorcycle',
