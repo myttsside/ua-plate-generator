@@ -20,6 +20,7 @@
 //   euroBand, stars    смуга ЄС і коло зірок на ній
 //   old, oldBand       блакитно-жовта смуга 2004–2015 років
 //   flag               окремий прапор: [x, y, ширина, висота]
+//   flagBlue, flagBorder  колір блакитної половини прапора; товщина білої облямівки
 //   flagYellow         колір жовтої половини прапора чи смуги, якщо не стандартний
 //   emblem             функція, що повертає емблему служби та її місце
 //
@@ -51,6 +52,8 @@ const YELLOW = '#efbd0a';
 const OLIVE = '#85962e';
 const MILITARY_BLACK = '#0b0b0d';
 const POLICE_BLUE = '#1683c0';
+const MILITIA_BLUE = '#2b95cb';
+const MILITIA_NAVY = '#0b56c0';
 const POLICE_NAVY = '#12329a';
 const PALE_YELLOW = '#ddd78f';
 const YELLOW_1946 = '#f3c30c';
@@ -827,7 +830,7 @@ const TYPES_1992 = {
       row(d.code, [112, 175], 127, 57, 'white1980'),
     ],
   },
-  // жовті знаки почали видавати з 1995 року, ці два придумано для ігор
+  // тоді жовтих знаків ще не видавали, ці два придумано для ігор
   u93y: {
     ...WHITE_LONG,
     ...UKRAINE_1992,
@@ -971,6 +974,49 @@ const TYPES_1946 = {
   },
 };
 
+/* ==================== Міліція, 2000–2015 ==================== */
+
+/** Знаки МВС до появи поліції. Розміри й кольори виміряно на фото справжніх знаків Криму. */
+const MILITIA_TYPES = {
+  militia: {
+    ...CAR,
+    background: MILITIA_BLUE,
+    ink: WHITE,
+    band: null,
+    strokeRounding: 1.4,
+    flag: [25, 15.7, 46.7, 30],
+    flagBlue: '#3a9fd8',
+    flagYellow: '#f7b90a',
+    flagBorder: 1,
+    name: 'Із зіркою, 2005–2015',
+    fields: ['region', 'number'],
+    needsRegionNumber: true,
+    emblem: () => ({ name: 'militia', x: 156.5, y: 55.8, size: 76 }),
+    layout: (d) => [
+      row(d.regionNumber, [36, 62], 63, 31, 'white1980'),
+      row(d.number, [262.7, 320, 378, 436], 17, 77, 'white1980'),
+    ],
+  },
+  militia2000: {
+    ...LONG_1995,
+    background: MILITIA_NAVY,
+    ink: WHITE,
+    inset: 3,
+    borderWidth: 4,
+    flag: [29.3, 18.3, 52.7, 35],
+    flagBlue: '#1d9be0',
+    flagYellow: '#fbc707',
+    flagBorder: 1.9,
+    name: 'Із літерами, 2000–2005',
+    digits: 4,
+    layout: (d) => [
+      row(d.regionNumber, [42.7, 67.5], 64, 31, 'white1980'),
+      row(d.number, [148, 197, 246, 296], 17.5, 77, 'white1980'),
+      row(d.code, [396, 461], 17.5, 77, 'white1980'),
+    ],
+  },
+};
+
 /* ==================== Каталог ==================== */
 
 /** Групи списку «Тип знака», у порядку показу. */
@@ -985,6 +1031,7 @@ const GROUPS = [
   { name: 'СРСР, 1946–1959', types: TYPES_1946 },
   { name: 'Транзитні', types: TRANSIT_TYPES },
   { name: 'Дипломатичні', types: DIPLOMATIC_TYPES },
+  { name: 'Міліція', types: MILITIA_TYPES },
   { name: 'Державні служби', types: SERVICE_TYPES },
   { name: 'З євросмугою', types: EURO_TYPES },
 ];

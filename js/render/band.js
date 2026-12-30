@@ -36,8 +36,16 @@ function fillFlag(context, [x, y, width, height], blue, yellow) {
   context.fillRect(x, y + height / 2, width, height / 2);
 }
 
-export const drawOldFlag = (context, rectangle, yellow = COLORS.oldYellow) =>
-  fillFlag(context, rectangle, COLORS.oldBlue, yellow);
+/** Окремий прапор; flagBorder — біла облямівка всередині прямокутника, мм. */
+export function drawOldFlag(context, rectangle, { flagBlue, flagYellow, flagBorder = 0 } = {}) {
+  const [x, y, width, height] = rectangle;
+  if (flagBorder) {
+    context.fillStyle = '#fff';
+    context.fillRect(x, y, width, height);
+  }
+  const inside = [x + flagBorder, y + flagBorder, width - 2 * flagBorder, height - 2 * flagBorder];
+  fillFlag(context, inside, flagBlue || COLORS.oldBlue, flagYellow || COLORS.oldYellow);
+}
 
 export function drawBand(context, type, symbol) {
   let band = type.band;

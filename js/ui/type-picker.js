@@ -6,7 +6,7 @@ import { copyCanvas, getThumbnail, hasThumbnail } from './samples.js';
 import { translate } from './settings.js';
 
 /** У цих групах назва типу сама по собі незрозуміла, тому показуємо її разом із групою. */
-const GROUPS_IN_NAME = /^(Іменні|Старі|Транзитні|Дипломатичні|З євро|Україна|СРСР)/;
+const GROUPS_IN_NAME = /^(Іменні|Старі|Транзитні|Дипломатичні|З євро|Міліція|Україна|СРСР)/;
 const ERA_GROUPS = /^(Україна|СРСР)/;
 
 const lowerFirst = (text) => text.replace(/^.(?![A-Z])/, (char) => char.toLowerCase());

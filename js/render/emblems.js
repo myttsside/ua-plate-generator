@@ -8,6 +8,7 @@ const FILES = {
   C: 'security-service',
   S: 'state-protection',
   P: 'police',
+  militia: 'militia',
 };
 
 const loadImage = (name) => {
@@ -16,7 +17,7 @@ const loadImage = (name) => {
   return image;
 };
 
-/** Ключ — літера служби на знаку, P — поліція. */
+/** Ключ — літера служби на знаку, P — поліція, militia — зірка міліції. */
 export const EMBLEMS = Object.fromEntries(
   Object.entries(FILES).map(([letter, name]) => [letter, loadImage(name)]),
 );
