@@ -133,7 +133,7 @@ function drawDiffuse(type, data, inkMask, options, space) {
 
   context.strokeStyle = type.ink;
   if (!type.embossedRim) strokeFrame(context, type);
-  if (type.flag) drawOldFlag(context, type.flag);
+  if (type.flag) drawOldFlag(context, type.flag, type.flagYellow);
   if (type.emblem) drawEmblem(context, type.emblem(data));
   context.restore();
 

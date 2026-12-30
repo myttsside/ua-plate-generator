@@ -20,6 +20,7 @@
 //   euroBand, stars    смуга ЄС і коло зірок на ній
 //   old, oldBand       блакитно-жовта смуга 2004–2015 років
 //   flag               окремий прапор: [x, y, ширина, висота]
+//   flagYellow         колір жовтої половини прапора чи смуги, якщо не стандартний
 //   emblem             функція, що повертає емблему служби та її місце
 //
 //   fields             які поля показує форма
@@ -51,6 +52,7 @@ const OLIVE = '#85962e';
 const MILITARY_BLACK = '#0b0b0d';
 const POLICE_BLUE = '#1683c0';
 const POLICE_NAVY = '#12329a';
+const PALE_YELLOW = '#ddd78f';
 const YELLOW_1946 = '#f3c30c';
 const BLACK_1959 = '#151416';
 const WHITE_1959 = '#eceded';
@@ -509,6 +511,12 @@ const CAR_2004 = {
   frameRadius: 8.5,
 };
 
+const layoutLong2004 = (d) => [
+  row(d.code, [82.7, 139.8], 21, 70, 'large2004'),
+  row(d.number, [206, 252, 298, 344.5], 21, 70, 'large2004'),
+  row(d.series, [411, 467.5], 21, 70, 'large2004'),
+];
+
 const SQUARE_2004 = {
   ...CAR_2004,
   size: [300, 150],
@@ -522,11 +530,16 @@ const TYPES_2004 = {
     ...CAR_2004,
     name: 'Звичайний',
     fields: CIVIL_FIELDS,
-    layout: (d) => [
-      row(d.code, [82.7, 139.8], 21, 70, 'large2004'),
-      row(d.number, [206, 252, 298, 344.5], 21, 70, 'large2004'),
-      row(d.series, [411, 467.5], 21, 70, 'large2004'),
-    ],
+    layout: layoutLong2004,
+  },
+  oldtaxi: {
+    ...CAR_2004,
+    background: YELLOW,
+    flagYellow: YELLOW,
+    name: 'Таксі та автобуси',
+    fields: CIVIL_FIELDS,
+    defaultSeries: 'AA',
+    layout: layoutLong2004,
   },
   oldsq: {
     ...SQUARE_2004,
@@ -701,21 +714,23 @@ const labelUa1993 = [
   row('|', [78.6], 17, 77, 'white1980'),
 ];
 
+const LONG_1995 = {
+  ...WHITE_LONG,
+  strokeRounding: 1.4,
+  flag: [20.5, 21, 49, 29],
+  fields: FIELDS_1995,
+  digits: 5,
+  seriesByRegion: series.UKRAINE_1995,
+  layout: (d) => [
+    row(d.regionNumber, [33.5, 57], 65, 29, 'white1980'),
+    row(withDash(d.number, 3), [104.7, 154, 208.7, 249, 287, 343], 17.6, 76, 'white1980'),
+    row(d.code, [409, 476], 17.6, 76, 'white1980'),
+  ],
+};
+
 const TYPES_1995 = {
-  u95: {
-    ...WHITE_LONG,
-    strokeRounding: 1.4,
-    flag: [20.5, 21, 49, 29],
-    name: 'Звичайний',
-    fields: FIELDS_1995,
-    digits: 5,
-    seriesByRegion: series.UKRAINE_1995,
-    layout: (d) => [
-      row(d.regionNumber, [33.5, 57], 65, 29, 'white1980'),
-      row(withDash(d.number, 3), [104.7, 154, 208.7, 249, 287, 343], 17.6, 76, 'white1980'),
-      row(d.code, [409, 476], 17.6, 76, 'white1980'),
-    ],
-  },
+  u95: { ...LONG_1995, name: 'Звичайний' },
+  u95y: { ...LONG_1995, background: YELLOW, flagYellow: PALE_YELLOW, name: 'Таксі та автобуси' },
   u95q: {
     ...WHITE_TWO_ROW,
     strokeRounding: 1.4,
@@ -760,6 +775,12 @@ const TYPES_1995 = {
   },
 };
 
+const layoutStateWithFlag = (d) => [
+  ...labelUa1993,
+  row(d.number, [120, 170, 219, 267], 17.6, 76, 'white1980'),
+  row(d.code + d.letter, [325, 390, 455], 17.6, 76, 'white1980'),
+];
+
 const TYPES_1992 = {
   u93: {
     ...WHITE_LONG,
@@ -778,11 +799,7 @@ const TYPES_1992 = {
     ...UKRAINE_1992,
     flag: FLAG_1993,
     name: 'Державний, з прапором',
-    layout: (d) => [
-      ...labelUa1993,
-      row(d.number, [120, 170, 219, 267], 17.6, 76, 'white1980'),
-      row(d.code + d.letter, [325, 390, 455], 17.6, 76, 'white1980'),
-    ],
+    layout: layoutStateWithFlag,
   },
   u92: { ...WHITE_LONG, ...UKRAINE_1992, name: 'Приватний, без прапора', layout: layoutPrivate },
   u92g: { ...WHITE_LONG, ...UKRAINE_1992, name: 'Державний, без прапора', layout: layoutState },
@@ -809,6 +826,23 @@ const TYPES_1992 = {
       row(d.number, [56.7, 115, 175, 234.7], 22, 76, 'white1980'),
       row(d.code, [112, 175], 127, 57, 'white1980'),
     ],
+  },
+  // жовті знаки почали видавати з 1995 року, ці два придумано для ігор
+  u93y: {
+    ...WHITE_LONG,
+    ...UKRAINE_1992,
+    background: YELLOW,
+    flag: FLAG_1993,
+    flagYellow: PALE_YELLOW,
+    name: 'Жовтий, з прапором, вигаданий',
+    layout: layoutStateWithFlag,
+  },
+  u92y: {
+    ...WHITE_LONG,
+    ...UKRAINE_1992,
+    background: YELLOW,
+    name: 'Жовтий, без прапора, вигаданий',
+    layout: layoutState,
   },
   m92: { ...WHITE_MOTO, ...UKRAINE_1992, name: 'Звичайний', layout: layoutStateMoto },
 };

@@ -36,8 +36,8 @@ function fillFlag(context, [x, y, width, height], blue, yellow) {
   context.fillRect(x, y + height / 2, width, height / 2);
 }
 
-export const drawOldFlag = (context, rectangle) =>
-  fillFlag(context, rectangle, COLORS.oldBlue, COLORS.oldYellow);
+export const drawOldFlag = (context, rectangle, yellow = COLORS.oldYellow) =>
+  fillFlag(context, rectangle, COLORS.oldBlue, yellow);
 
 export function drawBand(context, type, symbol) {
   let band = type.band;
@@ -91,7 +91,7 @@ export function drawOldBand(context, type) {
   clipToFrame(context, type);
   context.fillStyle = COLORS.oldBlue;
   context.fillRect(0, 0, width, split);
-  context.fillStyle = COLORS.oldYellow;
+  context.fillStyle = type.flagYellow || COLORS.oldYellow;
   context.fillRect(0, split, width, type.size[1]);
   drawCoatOfArms(context, coat);
 

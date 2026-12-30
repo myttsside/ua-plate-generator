@@ -8,7 +8,7 @@
 
 ## Що вміє
 
-- **59 типів знаків** для авто, мотоциклів і мопедів: сучасні, іменні, 2004–2015 і 1992–2004 років, радянські з 1946 року, транзитні, дипломатичні, поліцейські, військові та вигадані з євросмугою.
+- **63 типи знаків** для авто, мотоциклів і мопедів: сучасні, іменні, 2004–2015 і 1992–2004 років, радянські з 1946 року, транзитні, дипломатичні, поліцейські, військові та вигадані з євросмугою.
 - **Карти:** diffuse, normal і height.
 - **Формати:** DDS без стиснення з mip-рівнями або PNG.
 - **Normal map** для Assetto Corsa, OpenGL або DirectX, з регульованою висотою рельєфу.
@@ -59,7 +59,7 @@ python -m http.server
 
 ## Наскільки це точно
 
-Сучасні знаки відтворено за зразками [наказу МВС № 166](https://zakon.rada.gov.ua/laws/show/z0353-21). Знаки до 2004 року відтворено за фото і схемами, тому їхні розміри наближені. Знаків з євросмугою в Україні немає, їх придумано для ігор.
+Сучасні знаки відтворено за зразками [наказу МВС № 166](https://zakon.rada.gov.ua/laws/show/z0353-21). Знаки до 2004 року відтворено за фото і схемами, тому їхні розміри наближені. Знаків з євросмугою і жовтих знаків 1992–1995 років в Україні немає, їх придумано для ігор.
 
 Текстури призначені лише для 3D, ігор і масштабних моделей, а не для справжніх авто. Збіг із реальним номером випадковий.
 
@@ -67,7 +67,7 @@ python -m http.server
 
 A free website that makes Ukrainian licence plate textures for 3D models and games, including Assetto Corsa. **[Open the generator](https://myttsside.github.io/ua-plate-generator/)** and press **ENG** at the top.
 
-- 59 plate types: current, vanity, old, Soviet, transit, diplomatic, police and military.
+- 63 plate types: current, vanity, old, Soviet, transit, diplomatic, police and military.
 - Diffuse, normal and height maps as uncompressed DDS with mip levels or PNG.
 - Normal maps for Assetto Corsa, OpenGL or DirectX.
 - Mounting holes, screws, dirt and rust.
