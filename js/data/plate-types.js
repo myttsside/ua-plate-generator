@@ -545,6 +545,47 @@ const TYPES_2004 = {
       row(d.number, [104.7, 147.5, 190.4, 233.4], 77.5, 57, 'medium'),
     ],
   },
+  mold: {
+    ...CAR_2004,
+    vehicle: 'moto',
+    size: [220, 174],
+    inset: 0.5,
+    frameRadius: 8,
+    oldBand: { width: 48.5, split: 86.5, coat: { x: 28, y: 39.4, height: 30 }, labelShift: [1, 59.4] },
+    name: 'Звичайний',
+    fields: CIVIL_FIELDS,
+    defaultSeries: 'AA',
+    layout: (d) => [
+      row(d.code, [109.4, 146], 15.3, 40, 'small'),
+      row(d.number, [69.3, 106.5, 142.8, 178.6], 66.5, 40, 'small'),
+      row(d.series, [109.4, 146], 120.4, 40, 'small'),
+    ],
+  },
+  // мопеди почали реєструвати лише з 1 січня 2010 року, раніших знаків у них немає
+  pold: {
+    ...CAR_2004,
+    vehicle: 'moped',
+    size: [140, 114],
+    inset: 1,
+    borderWidth: 3.5,
+    frameRadius: 5.5,
+    strokeRounding: 1.2,
+    oldBand: {
+      width: 27,
+      split: 57.3,
+      coat: { x: 15.8, y: 26.6, height: 21 },
+      labelShift: [1.9, 19],
+      labelScale: [0.574, 0.738],
+      labelStroke: 1.8,
+    },
+    name: 'Звичайний, 2010–2015',
+    fields: CIVIL_FIELDS,
+    defaultSeries: 'AA',
+    layout: (d) => [
+      row(d.code + d.series, [39.9, 65.4, 94.8, 119.9], 17.4, 30, 'moped2010'),
+      row(d.number, [44.9, 68.1, 91.3, 114.7], 67.5, 30, 'moped2010'),
+    ],
+  },
 };
 
 const VANITY_TYPES = {

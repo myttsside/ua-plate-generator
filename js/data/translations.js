@@ -140,6 +140,7 @@ export const ENGLISH = {
   'Збройні Сили України': 'Armed Forces of Ukraine',
   Сучасний: 'Current',
   'Старий, 2004–2015': 'Old, 2004–2015',
+  'Звичайний, 2010–2015': 'Standard, 2010–2015',
   Іменний: 'Vanity',
   'ДСНС, ДПСУ, НГУ, СБУ, УДО': 'Rescue, border guard, National Guard, SBU, UDO',
   'Національна поліція': 'National Police',

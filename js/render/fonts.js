@@ -14,6 +14,7 @@ export const FONTS = {
   largeFull: { glyphs: historic.LARGE_FULL, height: 70, letterStroke: 10.3, digitStroke: 9.8, tails: true },
   large2004: { glyphs: historic.LARGE_2004, height: 70, letterStroke: 10.3, digitStroke: 9.8 },
   small: { glyphs: SMALL, height: 40, letterStroke: 6.5, digitStroke: 5.8 },
+  moped2010: { glyphs: historic.MOPED_2010, height: 40, letterStroke: 5.9, digitStroke: 5.9 },
   medium: { glyphs: MEDIUM, height: 76, letterStroke: 11.2, digitStroke: 11.2, tails: true },
   vanity: { glyphs: VANITY, height: 70, letterStroke: 11, digitStroke: 11, tails: true, vanityShapes: true },
 

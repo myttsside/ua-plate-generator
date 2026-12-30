@@ -4,7 +4,7 @@
 //   complete  — path описує всю літеру, стандартні похилі частини додавати не треба;
 //   diagonals — власні похилі частини замість стандартних.
 
-import { LARGE, MEDIUM, VANITY } from './official-fonts.js';
+import { LARGE, MEDIUM, SMALL, VANITY } from './official-fonts.js';
 import { mirror, slantWidth, withMirror } from '../render/diagonals.js';
 
 /* ---------- похилі частини, яких немає в сучасному шрифті ---------- */
@@ -61,6 +61,13 @@ export const LARGE_2004 = {
   B: { width: 50.5 },
   E: { width: 48.5 },
   P: { width: 50.5 },
+};
+
+/** Мопедні знаки 2010–2015: цифри як у SMALL, а літери вужчі. Виміряно на знаку BB 6888 AA. */
+export const MOPED_2010 = {
+  ...mapGlyphs(SMALL, (glyph, char) => (/[\dI]/.test(char) ? glyph : { ...glyph, width: glyph.width * 0.8 })),
+  A: { width: 23.3 },
+  B: { width: 24.8 },
 };
 
 /** Звичайний шрифт 70 мм з повною абеткою. Літери, яких немає в LARGE, зменшено з MEDIUM. */

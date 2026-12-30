@@ -18,7 +18,14 @@ const COLORS = {
 const BAND_WITH_FLAG = { width: 48, height: 56, flag: [13, 22, 30, 20], label: null };
 const BAND_WITH_UA = { width: 48, height: 112, flag: [13, 20, 30, 20], label: { x: 28, top: 71, height: 20 } };
 
-const OLD_BAND = { width: 46, split: 58, coat: { x: 26, y: 32, height: 32 }, labelShift: [0, 0] };
+const OLD_BAND = {
+  width: 46,
+  split: 58,
+  coat: { x: 26, y: 32, height: 32 },
+  labelShift: [0, 0],
+  labelScale: [1, 1],
+  labelStroke: 3.5,
+};
 const OLD_LABEL = 'M12 74V86A4.7 5.9 0 0 0 21.4 86V74M25.1 95.5L32.5 73.2M39.3 95.5L31.9 73.2M27 88H37.5';
 const EURO_STARS = { y: 37, radius: 13.2 };
 
@@ -77,7 +84,8 @@ function drawEuroStars(context, centerX, { y: centerY, radius }) {
 
 /** Блакитно-жовта смуга з гербом і UA, 2004–2015. */
 export function drawOldBand(context, type) {
-  const { width, split, coat, labelShift } = type.oldBand || OLD_BAND;
+  const { width, split, coat, labelShift, labelScale, labelStroke } = { ...OLD_BAND, ...type.oldBand };
+  const [scaleX, scaleY] = labelScale;
 
   context.save();
   clipToFrame(context, type);
@@ -90,11 +98,13 @@ export function drawOldBand(context, type) {
   // UA жирніше за літери номера, тому намальовано окремо
   context.translate(...labelShift);
   context.strokeStyle = '#1d1a17';
-  context.lineWidth = 3.5;
+  context.lineWidth = labelStroke;
   context.miterLimit = 20;
   context.beginPath();
-  context.rect(9, 75, 33, 18.7);
+  context.rect(9 * scaleX, 75 * scaleY, 33 * scaleX, 18.7 * scaleY);
   context.clip();
-  context.stroke(new Path2D(OLD_LABEL));
+  const label = new Path2D();
+  label.addPath(new Path2D(OLD_LABEL), new DOMMatrix([scaleX, 0, 0, scaleY, 0, 0]));
+  context.stroke(label);
   context.restore();
 }
