@@ -1,0 +1,463 @@
+/* Панель з інструкцією, виїжджає справа */
+
+#guide {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(560px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: -12px 0 36px #0005;
+}
+
+#guide::backdrop {
+  background: #0008;
+}
+
+#guide[open] {
+  animation: slide-in 0.22s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #guide[open] {
+    animation: none;
+  }
+}
+
+/* Сторінка під відкритою панеллю не прокручується */
+html:has(#guide[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* Видно лише мову сторінки */
+html:not([lang="en"]) .guide-body [lang="en"],
+html[lang="en"] .guide-body [lang="uk"] {
+  display: none;
+}
+
+/* ==================== Заголовок і текст ==================== */
+
+.guide-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 14px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.guide-head h2 {
+  margin: 0;
+}
+
+#guideClose {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  padding: 0;
+  border-color: var(--line);
+}
+
+.guide-body {
+  padding: 4px 24px 32px;
+}
+
+.guide-body h3 {
+  margin: 34px 0 14px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.guide-body h3:first-child {
+  margin-top: 20px;
+}
+
+.guide-body p {
+  margin: 0 0 10px;
+}
+
+.guide-body ol,
+.guide-body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-body canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.guide-body svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==================== Кроки з номерами ==================== */
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  margin-bottom: 22px;
+  counter-increment: step;
+}
+
+.guide-body .steps p {
+  position: relative;
+  min-height: 28px;
+  margin: 0;
+  padding-left: 40px;
+}
+
+.steps p::before {
+  content: counter(step);
+  position: absolute;
+  top: -1px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ==================== Малюнки ==================== */
+
+.figure {
+  margin-bottom: 12px;
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--header);
+  color: #fff;
+  font-size: 14px;
+}
+
+.figure canvas {
+  filter: drop-shadow(0 4px 5px #0006);
+}
+
+/* Три номери: великий праворуч, два один під одним ліворуч */
+.collage {
+  display: grid;
+  grid-template-columns: 1.72fr 1fr;
+  align-items: center;
+  gap: 14px 18px;
+}
+
+.collage canvas {
+  width: 100%;
+}
+
+.collage canvas:first-child {
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+/* Підписи під частинами номера */
+.callouts {
+  position: relative;
+  padding-bottom: 34px;
+}
+
+.callouts canvas {
+  width: 100%;
+}
+
+.callouts span {
+  position: absolute;
+  bottom: 0;
+  height: 26px;
+  padding-top: 4px;
+  border-top: 2px solid var(--yellow);
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+}
+
+.callouts span:nth-of-type(1) {
+  left: 11%;
+  width: 22%;
+}
+
+.callouts span:nth-of-type(2) {
+  left: 37%;
+  width: 33%;
+}
+
+.callouts span:nth-of-type(3) {
+  left: 74%;
+  width: 22%;
+}
+
+/* Два номери поруч: до і після або погано і добре */
+.comparison {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.comparison canvas {
+  flex: 0 1 190px;
+  width: 190px;
+}
+
+.comparison div {
+  display: grid;
+  flex: 0 1 200px;
+  justify-items: center;
+  gap: 10px;
+}
+
+.comparison .wrong,
+.comparison .right {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 50%;
+  stroke-width: 3;
+}
+
+.comparison .wrong {
+  background: #c81e1e;
+}
+
+.comparison .right {
+  background: #1d7a3d;
+}
+
+/* Намальовані елементи форми */
+.mock-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 18px;
+  color: #101a2c;
+}
+
+.mock-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mock-check svg {
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 5px;
+  background: #fff;
+  color: #0b49b5;
+  stroke-width: 3.4;
+}
+
+/* два рядки «тексту» біля галочки */
+.mock-check i {
+  width: 90px;
+  height: 20px;
+  background:
+    linear-gradient(#fff9 0 0) 0 2px / 100% 5px no-repeat,
+    linear-gradient(#fff9 0 0) 0 13px / 64% 5px no-repeat;
+}
+
+.mock-button {
+  padding: 11px 18px;
+  border-radius: 7px;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px #ffffff40;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mock-select {
+  flex: 1 1 150px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mock-select small {
+  color: #51607a;
+  font-size: 13px;
+}
+
+/* Папки гри, кожна глибше за попередню */
+.folder-tree {
+  --indent: 22px;
+  display: grid;
+  gap: 7px;
+  width: max-content;
+  max-width: 100%;
+  margin: auto;
+  font-size: 15px;
+}
+
+.folder-tree span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.folder-tree span:nth-child(2) {
+  margin-left: var(--indent);
+}
+
+.folder-tree span:nth-child(3) {
+  margin-left: calc(2 * var(--indent));
+}
+
+.folder-tree span:nth-child(4) {
+  margin-left: calc(3 * var(--indent));
+  font-weight: 700;
+}
+
+.folder-tree .file {
+  margin-left: calc(4 * var(--indent));
+  padding: 6px 12px 6px 8px;
+  border-radius: 6px;
+  background: #fff;
+  color: #101a2c;
+  font-weight: 700;
+}
+
+.folder-tree .file canvas {
+  width: 48px;
+  filter: none;
+}
+
+.folder-tree .folder {
+  fill: var(--yellow);
+  stroke: none;
+}
+
+/* Стара назва файлу → нова */
+.renaming {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.renaming span {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fff;
+  color: #101a2c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.renaming span:last-child {
+  background: var(--yellow);
+}
+
+/* Один номер у чотирьох картах */
+.map-strip canvas {
+  width: 100%;
+}
+
+.map-strip div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 10px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ==================== Плитки й список налаштувань ==================== */
+
+.guide-body .tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+  margin: 0 0 14px;
+}
+
+.tiles canvas {
+  width: 100%;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.guide-body .tiles p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.settings li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.settings canvas {
+  flex: none;
+  width: 116px;
+  border-radius: 8px;
+}
+
+.guide-body .settings p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ==================== Телефони ==================== */
+
+@media (max-width: 460px) {
+  .guide-head {
+    padding-left: 16px;
+  }
+
+  .guide-body {
+    padding-inline: 16px;
+  }
+
+  .figure {
+    padding: 16px 14px;
+  }
+
+  .folder-tree {
+    --indent: 12px;
+  }
+
+  .map-strip div {
+    font-size: 13px;
+  }
+}
